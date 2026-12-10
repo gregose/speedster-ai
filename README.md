@@ -41,8 +41,9 @@ A 3D-printable [OpenSCAD](https://openscad.org/) enclosure for Paul Carmody's [S
 - **Curved-back wedge** — quadratic taper from 180×264mm baffle to 118×211mm back over 205mm depth
 - **Tongue-and-groove split** — self-aligning airtight seal at the split plane, no gasket trimming
 - **8 bolted pillar pairs** — wall reinforcement + shear-resistant alignment via interlock boss/recess
+- **Rear-bolt face seals** — C5-selected 3.0mm recesses, derived from cord depth plus a 0.8mm offset; existing alignment and perimeter seal unchanged
 - **Internal crossover mounting** — HP and LP boards on opposite walls with heat-set insert bosses
-- **Component envelope validation** — 20 analytical assertions + 21 geometric collision checks run at every build
+- **Component envelope validation** — analytical clearance assertions and 21 geometric checks, plus focused O-ring and fixed-coordinate STL regression tools
 
 See [docs/design.md](docs/design.md) for the full engineering breakdown.
 
@@ -54,8 +55,12 @@ See [docs/design.md](docs/design.md) for the full engineering breakdown.
 
 - [Front half](models/speedster-ai-front.stl) — print baffle-face down
 - [Back half](models/speedster-ai-back.stl) — print flat back-face down
+- [Combined cord/O-ring test](models/oring-tolerance-test.stl) — rear fixture, one derived-depth cap (currently 3.0mm) and guarded bolt cover, with two finger-stop outlets; [procedure and diagram](docs/printing.md#c5-cord-and-o-ring-test)
+- [Complete tolerance set](models/tolerance-test.stl) — existing tests unchanged, plus C5
 
-Designed for the Bambu Lab H2D but any printer with at least a **180 × 264 × 125mm** build volume will work. PETG, 0.2mm layers, 5–6 perimeters.
+The 3.0mm setting passed the user's combined-seal C5 gentle-puff test. **When final material arrives, retune the cord with C4, then confirm one C5 at the derived depth.** Full-enclosure sealing remains unverified. Whole-speaker STL regression is **inconclusive** because of non-manifold geometry and volume-changing Boolean imports; see the [qualified verification results](docs/analysis.md#rear-bolt-seal-verification).
+
+Designed for the Bambu Lab H2D; the speaker halves need at least a **180 × 264 × 127mm** build volume, plus any brim/bed margin. PETG, 0.2mm layers, 5–6 perimeters.
 
 ## Quick Start
 
@@ -63,7 +68,8 @@ Designed for the Bambu Lab H2D but any printer with at least a **180 × 264 × 1
 ./render.sh          # Generate PNG renders (Blender Cycles, photorealistic)
 ./render.sh --fast   # Generate PNG renders (OpenSCAD, faster)
 ./export.sh          # Export print-ready STLs
-./validate.sh        # Run full validation suite (41 checks)
+./validate.sh        # Run full analytical and geometric validation
+python3 validate_oring.py  # Check local seal geometry and coupon stacks
 ```
 
 Open `speedster-ai.scad` in [OpenSCAD](https://openscad.org/) to explore the parametric model. All dimensions are parameters at the top of the file.
@@ -76,7 +82,7 @@ Open `speedster-ai.scad` in [OpenSCAD](https://openscad.org/) to explore the par
 | [Design Details](docs/design.md) | Engineering rationale for every feature — port flares, roundover math, pillar system |
 | [Development Guide](docs/development.md) | SCAD usage, render/export/validate pipelines, devcontainer setup |
 | [Design Analysis](docs/analysis.md) | Verification data — volume measurements, clearance margins, collision results |
-| [AI Design History](docs/copilot.md) | Complete 19-session design log — every decision, iteration, and dead end |
+| [AI Design History](docs/copilot.md) | Design session log — decisions, iterations, and dead ends |
 
 ## File Structure
 

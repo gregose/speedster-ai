@@ -34,7 +34,7 @@ openscad tolerance-test.scad -o models/tolerance-test.stl
 
 ### Printing the Test
 
-The STL contains four groups that should be separated in your slicer and oriented per their intended print direction:
+Separate the groups in your slicer and use their intended print directions. The legacy groups are:
 
 | Group | Features | Print Orientation |
 |-------|----------|-------------------|
@@ -58,7 +58,7 @@ Each bar has 7 variants labeled with the test diameter (e.g., 5.3, 5.4, **5.6\**
 
 ### Applying Results
 
-Open `speedster-ai.scad` and find the print-tuned dimension variables near the top of the file. Each variable defaults to the design nominal — replace it with the value printed on the test variant that fits best:
+Open `speedster-ai.scad` and find the print-tuned dimension variables near the top of the file. Replace only the dimension you actually calibrated with the best-fit label. **The following is an illustrative example, not the current calibrated settings: do not paste it over existing values.** The current joint uses 3.3mm groove width, 2.2mm seal depth and 0.2mm interlock clearance.
 
 ```openscad
 // Print-tuned dimensions — enter the label value from your best-fit test variant
@@ -82,6 +82,46 @@ After updating, re-export the enclosure STLs:
 ./export.sh
 ```
 
+### C5: Cord and O-ring test
+
+C5 uses the enclosure's cord joint and boss/insert stack while preserving the calibrated C1–C4 dimensions. Keep those settings; for new material, tune dry fit first, then C4 cord compression, then confirm C5. C4 is open-ended and does not test airtightness.
+
+**Selected depth:** `print_bolt_oring_depth = print_seal_depth + print_bolt_oring_offset` gives **3.0mm = 2.2mm + 0.8mm**. The offset came from the 3.0mm coupon's combined-seal gentle-puff result and keeps the seals contacting together through a groove-depth retune. Calculations use measured **2.85mm cord** and **2.05mm O-ring section**, with ID assumed at 6mm; see the [design rationale](design.md#rear-enclosure-bolt-o-rings-c5-selected-depth).
+
+**When final material arrives:** record its measurements, retune C4, then print one C5 cap at the derived depth. Keep the 0.8mm offset initially; different material may need further adjustment. Do not treat an unvalidated-setting warning as physical acceptance.
+
+- [C5 set](../models/oring-tolerance-test.stl): rear, one derived-depth front cap and bolt cover. Split the three objects and print flat **as exported** with the enclosure's 0.4mm-nozzle/0.2mm-layer profile. Existing rear/cover pieces can be reused.
+- [Print preview](../renders/oring-tolerance-test.png) and section below. The larger engraved labels identify the cap depth; inspect the layer preview rather than assuming exact printed depths.
+
+```bash
+./export.sh --tests-only   # regenerate fixtures without changing speaker STLs
+```
+
+![C5 combined seals](../renders/oring-coupon-section.png)
+
+**Hardware:** one kit NBR ring (6mm assumed ID, 2.05mm measured section), roughly 91mm of nominal 3mm cord, one Ø5.7×8mm M4 insert, one **M4×20 screw without a washer**, nominal 4mm OD PTFE tubing, and tape/removable sealant for the external fixture joints. Measure the printed groove before cutting the cord; its ends should meet closely without adhesive.
+
+1. Inspect the 0.6mm locator for complete extrusion and cracks. Dry-fit without seals: the Ø4.5 passage must clear the screw and the halves must reach their hard stops.
+2. Heat-set the insert flush with the front recess floor or at most 0.2mm below it. An 8mm insert leaves 1.0mm pocket spare when flush. Keep the iron clear of the sealing land and check for bulging.
+3. Fit the PTFE tube from underneath. The **4.0mm CAD socket is provisional**, not a guaranteed dry seal. Seek firm hand insertion; if needed, use fully cured sealing material outside the tube joint only. Keep the bore/outlets clear. Confirm airflow through the tube alone and through the rear with the cap off.
+4. With the rear facing upward, load the required seals, align the off-center bolt holes and lower the cap. Tighten gently to the stops without forcing. Fit the cover over the tightened head; the head must fit freely within its Ø8×6mm space.
+5. Guard the **entire outer mating seam and cover-to-rear rim** with tape/removable sealant, leaving both outlets open. Keep it off the cord, groove, tongue, O-ring, locator and boss. Renew disturbed guards after opening; do not rely on flat faces or the screw head sealing.
+
+Use **gentle mouth puffs**, never shop air or suction. Support the rear instead of squeezing the halves together. Each outlet is a Ø2mm hole on a smooth Ø14mm pad, so finger pressure stays away from the seam and screw.
+
+| Seals installed | Finger covers | Check |
+|---|---|---|
+| Neither | Both outlets | Must resist flow: establishes the guard/finger/inlet/wall baseline |
+| Neither | Cord outlet only | Bolt outlet must flow |
+| Neither | Bolt outlet only | Cord outlet must flow |
+| O-ring only | Cord outlet only | Look for little/no flow; releasing the finger restores flow |
+| Cord only | Bolt outlet only | Compare airflow; far-end tipping can affect this test |
+| Both | Neither outlet | Look for little/no flow compared with the deliberate-leak checks |
+
+If a test leaks, cover both outlets again: continued leakage implicates the fixture guards, fingertips, inlet or printed walls. Do not interpret seal results unless the covered baseline holds and both uncovered paths flow. This is a **qualitative gross-leak screen**, not a measured pressure or leak rate.
+
+**Cord-only far-end lift is expected:** the cord load acts about 7.5mm off the single bolt and tips the cap. It is not evidence that the production groove is too tight; do not retune C4 just to eliminate it. Confirm the selected stack with both seals, and inspect for pinching or locator damage after testing near the guide's lateral clearance.
+
 ## Assembly Instructions
 
 1. Print both halves
@@ -92,9 +132,9 @@ After updating, re-export the enclosure STLs:
 6. Install M3 heat-set inserts into crossover boss holes (6× per side wall, from cavity)
 7. Mount HP crossover board on left wall, LP board on right wall, with M3 standoff screws
 8. Run speaker wire from back to front through split plane
-9. Press foam tape or TPU strip into groove on back half split face
+9. With the rear back-face down, place the 3mm cord in its existing groove and eight tested 6×2 rings over the rear locating collars; no grease or adhesive
 10. Add polyfill loosely to cavity
-11. Align tongue into groove and interlock bosses into recesses, mate halves
+11. Lower the front onto the loaded rear, align tongue/groove and bosses/recesses, and close to the unchanged hard stops without forcing
 12. Insert 8× M4 bolts from back into front pillar inserts
 13. Mount tweeter (flush into recess) with M4 screws
 14. Mount woofer (surface mount) with M4 screws
@@ -108,6 +148,7 @@ After updating, re-export the enclosure STLs:
 |-----|------|------|
 | 8 | M4 heat-set inserts | Ø5.7mm × 8mm deep |
 | 8 | M4 socket head cap screws | 60mm length |
+| 8 | NBR O-rings | 6mm ID × 2mm CS; verify with C5 before enclosure use |
 
 ### Woofer Mounting
 | Qty | Item | Spec |

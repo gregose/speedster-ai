@@ -281,7 +281,7 @@ speedster-ai/
 
 1. **OpenSCAD parametric model:** All dimensions are parameters at the top of the file. Changing `enclosure_depth` adjusts volume; the echo block reports the estimated volume.
 2. **Volume estimation:** Simpson's rule approximation. For precise volume, export `inner_cavity()` as STL and measure in a slicer.
-3. **Split halves:** Uncomment the appropriate export option at the bottom. Front half prints baffle-down; back half prints split-face-down.
+3. **Split halves:** Uncomment the appropriate export option at the bottom. Front half prints baffle-down; back half prints back-face-down.
 4. **Bolt counterbore math:** `landing_z()` and `min_landing_z()` functions compute the uniform counterbore depth analytically from the taper formula. No iterative search needed.
 5. **The model uses z=0 at the front baffle face,** increasing toward the back. Y is vertical (positive up), X is horizontal (positive right when facing the speaker).
 
@@ -320,8 +320,22 @@ speedster-ai/
 
 **Inner cavity floor taper:** Added `cavity_floor_taper = 5` parameter with `cavity_floor_inset_at(z)` function. Adds extra wall inset (10mm at z=wall, tapering to 0 at z=15mm) to eliminate a visible ridge on the outer wall caused by an abrupt 63% material-per-layer drop at z=10mm. Volume impact: ~0.02L (0.3%). First attempt used `scale()` on cross-sections which created hull pyramids covering driver cutouts — reverted in favor of the inset approach which only narrows the cavity opening.
 
+### Session 22: Rear-Bolt O-Rings and C5 Seal Test
+
+**Bolt sealing:** The perimeter cord runs outside the through-bolt passages, so each rear boss gets an O-ring face seal. A Ø5.7×1mm locating collar supports rear-loaded assembly around a continuous Ø4.5 passage. The overlapping root removes the shallow under-boss void. Calibrated alignment, hard stops, cord joint, front tweeter seals and blind insert bottoms are preserved.
+
+**Depth decision:** `print_bolt_oring_depth = print_seal_depth + print_bolt_oring_offset` gives 3.0mm from the existing 2.2mm cord space plus a 0.8mm offset. Cord measured 2.85–2.90mm (2.85mm used), and O-ring section measured 2.05mm; ID remains assumed at 6mm. The offset makes both seals contact together and follows a later C4 groove-depth retune. Calculated squeeze/fill are about 32%/101%; acceptance is specific to the tested setting, with warnings for changes and the physical-clearance assertions retained.
+
+**Physical result:** Both seals together resisted gentle mouth-blowing at 3.0mm. O-ring-only closure was flush all round; both-seal closure was flush at the bolt and its sides. Cord-only far-end lift comes from the roughly 7.5mm eccentric load in this single-bolt fixture, not an over-tight production groove.
+
+**Confirmation fixture:** C5 reproduces the real cord joint and boss/insert stack using a rear, one derived-depth cap and guarded bolt cover. Large labels aid print readability. The 4.0mm PTFE inlet and separate finger outlets allow qualitative tests of each path, with external guard tape/sealant kept off the seals. C1–C4 are unchanged; retune C4 for final material, then confirm one C5 at the derived depth.
+
+**Verification limit:** Whole-STL comparison remains inconclusive because the original print-validated baseline meshes are non-manifold. Local CAD and coupon checks do not certify full-enclosure sealing; [verification commands](development.md#o-ring-checks-and-geometric-stl-regression) and the [physical procedure](printing.md#c5-cord-and-o-ring-test) remain separate.
+
 ## Open Items / Future Work
 
+- Confirm C4/C5 with the final seal material
+- Resolve original whole-STL mesh defects separately before claiming strict geometric regression acceptance
 - Prototype print and fit check (tolerance test print first, then full enclosure)
 - Acoustic measurement comparison to original Speedster
 - Consider reducing `back_corner_r` aesthetic impact (17mm is fairly sharp; explore 20-25mm if PCB layout changes)

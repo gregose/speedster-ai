@@ -46,6 +46,11 @@ print_bp_keyway_w     = 2.6;   // A4: binding post keyway slot width
 print_groove_w        = 3.3;   // C2: groove channel width (fits 3mm seal cord + tongue)
 print_seal_depth      = 2.2;   // C4: seal depth below tongue tip for seal cord
 print_interlock_clr   = 0.2;   // C3: interlock clearance per side
+// C5's tested offset keeps cord/O-ring contact together when C4 retunes the groove.
+print_bolt_oring_offset = 0.8;
+print_bolt_oring_depth = print_seal_depth + print_bolt_oring_offset;
+print_bolt_oring_locator_dia = 5.7; // C5: rear ring locator OD
+print_bolt_oring_locator_h = 1.0;   // C5: rear ring locator height
 
 // --- Target ---
 target_volume_liters = 5.5;
@@ -146,6 +151,8 @@ insert_dia = print_m4_heatset_dia;  // M4 heat-set insert hole
 insert_depth = 12;         // Insert pocket depth (pillar bolts, extra clearance for M4×70 bolt)
 bolt_landing_dia = print_counterbore_dia;  // Counterbore/landing diameter for bolt head
 bolt_inset = 12;           // Distance from edge to bolt center
+bolt_oring_id = 6;         // ID not measured; retain the kit nominal for calculations
+bolt_oring_cs = 2.05;      // Measured section; calculations only, not a geometry dimension
 
 // --- Tongue-and-groove seal joint ---
 // Tongue on front half, groove in back half
@@ -153,7 +160,7 @@ bolt_inset = 12;           // Distance from edge to bolt center
 tongue_width = 3;          // Width of tongue ridge (mm)
 tongue_height = 4;         // Tongue protrusion past split face (mm)
 tongue_clearance = (print_groove_w - tongue_width) / 2;  // Derived from groove width
-seal_dia = 3;              // Rubber seal cord diameter (mm)
+seal_dia = 2.85;           // Measured 2.85-2.90mm cord; use 2.85 for calculations only
 seal_depth = print_seal_depth;  // Groove depth below tongue tip for seal (mm)
 tongue_inset = 5;          // From outer wall to tongue center (mm)
 
@@ -730,6 +737,56 @@ pillar_interlock_dia = 10;    // Boss/recess outer diameter (mm)
 pillar_interlock_h = 2;       // Boss height / recess depth (mm)
 pillar_interlock_clearance = print_interlock_clr;  // Gap per side for print tolerance
 pillar_interlock_axial_clr = 0.4;  // Axial clearance: boss shorter than recess
+pillar_boss_projection = pillar_interlock_h - pillar_interlock_axial_clr + 0.01;
+pillar_boss_root_overlap = 0.2; // Extends beyond the insert cutter's 0.1mm rear overrun
+
+function bolt_oring_gap(depth=print_bolt_oring_depth) = depth - pillar_boss_projection;
+function bolt_oring_squeeze(depth=print_bolt_oring_depth) = 1 - bolt_oring_gap(depth)/bolt_oring_cs;
+function bolt_oring_fill(depth=print_bolt_oring_depth) =
+    (2 * PI * PI * (bolt_oring_id + bolt_oring_cs)/2 * pow(bolt_oring_cs/2, 2)) /
+    (50 * sin(360/100) *
+     (pow((pillar_interlock_dia + 2*pillar_interlock_clearance)/2, 2) -
+      pow(print_bolt_oring_locator_dia/2, 2)) * bolt_oring_gap(depth));
+
+// Recognize only the user's tested C5 seal stack, not a new general squeeze/fill limit.
+bolt_oring_coupon_validated = max([
+    abs(print_seal_depth-2.2), abs(print_bolt_oring_offset-0.8),
+    abs(print_bolt_oring_depth-3.0), abs(seal_dia-2.85),
+    abs(bolt_oring_id-6), abs(bolt_oring_cs-2.05),
+    abs(print_groove_w-3.3), abs(tongue_width-3), abs(tongue_height-4),
+    abs(pillar_boss_projection-1.61), abs(pillar_interlock_dia-10),
+    abs(pillar_interlock_clearance-0.2), abs(insert_dia-5.7),
+    abs(print_bolt_oring_locator_dia-5.7), abs(print_bolt_oring_locator_h-1)
+]) < 0.000001;
+
+assert(print_bolt_oring_locator_dia > bolt_dia + 1,
+       "O-ring locator wall must exceed 0.5mm; verify its print durability with C5");
+assert(print_bolt_oring_locator_dia <= bolt_oring_id,
+       "O-ring does not slip over rear locator");
+assert(bolt_oring_id + 2*bolt_oring_cs <
+       (pillar_interlock_dia + 2*pillar_interlock_clearance)*cos(180/100),
+       "O-ring OD exceeds recess across-flat clearance");
+assert(print_bolt_oring_locator_h > 0 &&
+       print_bolt_oring_locator_h < bolt_oring_gap(),
+       "Locator would contact a flush insert or recess floor");
+assert(bolt_oring_gap() > 0 && bolt_oring_gap() < bolt_oring_cs,
+       "Production O-ring setting must have a positive gap and positive squeeze");
+assert(insert_depth - print_bolt_oring_depth >= 8 + 0.2 + 0.1,
+       "Blind pocket must fit an 8mm insert seated 0.2mm below the floor");
+assert(pillar_dia/2 - (pillar_interlock_dia/2 + pillar_interlock_clearance) >= 2.8 - 0.001,
+       "O-ring recess reduces the proven pillar wall");
+assert(seal_dia > 0, "Measured cord diameter must be positive");
+echo(str("BOSS O-RING GEOMETRY ASSERTIONS PASSED; depth=", print_bolt_oring_depth,
+         "mm; gap=", bolt_oring_gap(), "mm; measured CS=", bolt_oring_cs,
+         "mm; assumed ID=", bolt_oring_id, "mm; squeeze=", 100*bolt_oring_squeeze(),
+         "%; conservative gland fill=", 100*bolt_oring_fill(), "%"));
+echo(str("CORD: measured diameter=", seal_dia, "mm; closed space=", seal_depth,
+         "mm; squeeze=", 100*(1-seal_depth/seal_dia),
+         "%; contact before closure=", seal_dia-seal_depth,
+         "mm; O-ring contact before closure=", bolt_oring_cs-bolt_oring_gap(), "mm"));
+echo(bolt_oring_coupon_validated ?
+     "C5 USER-TESTED SETTING: 3.0mm cap sealed with both seals; nominal squeeze/fill exceed the former 30%/85% limits." :
+     "WARNING: C5 SETTING NOT PRINT-VALIDATED. Retune cord with C4, then confirm the derived O-ring depth with C5 before enclosure use.");
 
 // Back pillar extends from split face into back half
 back_pillar_depth = 30;       // Functional depth from split face (increased for coverage)
@@ -760,21 +817,38 @@ module back_pillars() {
 module pillar_interlock_recesses() {
     bolt_positions()
         translate([0, 0, split_z - pillar_interlock_h - 0.1])
-            cylinder(d = pillar_interlock_dia + 2*pillar_interlock_clearance, 
+            cylinder(d = pillar_interlock_dia + 2*pillar_interlock_clearance,
                      h = pillar_interlock_h + 0.2);
+}
+
+module pillar_oring_recess(depth=print_bolt_oring_depth) {
+    translate([0, 0, -depth])
+        cylinder(d=pillar_interlock_dia + 2*pillar_interlock_clearance, h=depth + 0.1);
 }
 
 // Interlock BOSS on back pillars at split face (no insert, stays nominal)
 // Protrudes past split_z into front half territory
 module pillar_interlock_bosses() {
     bolt_positions()
-        translate([0, 0, split_z - pillar_interlock_h + pillar_interlock_axial_clr - 0.01])
-            difference() {
-                cylinder(d = pillar_interlock_dia, h = pillar_interlock_h - pillar_interlock_axial_clr + 0.01);
-                // Clear the bolt through-hole
-                translate([0, 0, -0.1])
-                    cylinder(d = bolt_dia + 1, h = pillar_interlock_h + 0.3);
-            }
+        translate([0, 0, split_z])
+            pillar_oring_boss();
+}
+
+// Local z=0 is the unchanged mating plane; also used by C5.
+module pillar_oring_boss() {
+    tip = -pillar_boss_projection;
+    locator_tip = tip - print_bolt_oring_locator_h;
+    difference() {
+        union() {
+            translate([0, 0, tip])
+                cylinder(d=pillar_interlock_dia, h=pillar_boss_root_overlap - tip);
+            translate([0, 0, locator_tip])
+                cylinder(d=print_bolt_oring_locator_dia, h=print_bolt_oring_locator_h + 0.01);
+        }
+        // One continuous bore through collar, boss AND root, not the old Ø5.5 relief.
+        translate([0, 0, locator_tip - 0.1])
+            cylinder(d=bolt_dia, h=pillar_boss_root_overlap - locator_tip + 0.2);
+    }
 }
 
 // ========================
@@ -1231,7 +1305,7 @@ module back_block() {
 // Tongue protrudes from split face for alignment and sealing
 // Interlock recesses in each pillar face accept bosses from back half
 // No visible hardware on front face
-module front_half() {
+module front_half_base() {
     difference() {
         union() {
             intersection() {
@@ -1246,6 +1320,14 @@ module front_half() {
         }
         // Cut interlock recesses into front pillar faces
         pillar_interlock_recesses();
+    }
+}
+
+module front_half() {
+    difference() {
+        // Evaluate the proven shell first; local seal cuts must not retriangulate its CSG.
+        render() front_half_base();
+        bolt_positions() translate([0,0,split_z]) pillar_oring_recess();
     }
 }
 
