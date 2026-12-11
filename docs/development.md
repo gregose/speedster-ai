@@ -37,9 +37,10 @@ Run `./export.sh` to generate print-ready STL files in the `models/` directory:
 ```bash
 ./export.sh           # exports to models/ (default)
 ./export.sh mydir/    # exports to custom directory
+./export.sh --tests-only  # tolerance fixtures only; preserves speaker STLs
 ```
 
-This exports both halves with full CGAL rendering and reports geometry status. STLs are ready to import directly into your slicer.
+This uses the Manifold backend and reports geometry status. The default exports both halves and the tolerance fixtures; `--tests-only` skips both speaker exports. Review generated STLs in your slicer before printing.
 
 Alternatively, in the OpenSCAD GUI, uncomment ONE export option at the bottom of the file, then Render (F6) and Export as STL (F7).
 
@@ -67,6 +68,32 @@ The component fit can also be inspected visually with `render_mode=5` (transpare
 - **Z axis:** 0 at front baffle face, increasing toward back
 - **Y axis:** Vertical, positive up. Woofer at y=−45, tweeter at y=+55
 - **X axis:** Horizontal, positive right (facing speaker)
+
+### O-ring checks and geometric STL regression
+
+After a geometry change, run the full pipeline, export the speaker and tolerance STLs, and regenerate renders. Do not commit until the user has reviewed the generated STLs in a slicer and approved committing.
+
+```bash
+./validate.sh
+./export.sh
+python3 validate_oring.py
+python3 -m unittest -v test_diff_stl
+python3 stl_regression.py
+./render.sh
+```
+
+`validate_oring.py` checks the rear collar/bore/root geometry, C4-to-C5 depth coupling, retained clearance guards, and the C5 insert/bolt stack, printability and guarded air paths. Its ideal seal barriers do not certify rubber deformation, physical sealing or clamp strength.
+
+`stl-baseline.json` pins the print-validated commit and original STL hashes. `stl_regression.py` verifies those artifacts and re-exports their source; `diff_stl.py` compares added and removed material in fixed export coordinates against the bounded masks in `oring-diff-regions.scad`. Never repair or replace the baseline to obtain a pass.
+
+Reports, diagnostic solids and preview SCADs go under `tmp/stl-regression/`. Exit **0** means accepted geometry, **1** means an out-of-region change, and **2** means inconclusive input; invalid or volume-changing imports cannot pass. The current whole-STL comparison is **inconclusive** because the baseline meshes are non-manifold.
+
+If Git metadata is unavailable inside the container, prepare references on the host before running the comparisons there:
+
+```bash
+python3 stl_regression.py --prepare-only
+devcontainer exec --workspace-folder . python3 stl_regression.py --prepared
+```
 
 ## Development Container
 

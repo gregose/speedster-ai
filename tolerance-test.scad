@@ -32,6 +32,9 @@ include <speedster-ai.scad>
 render_mode = -1;
 validation_export = 0;
 $fn = 64;
+test_group = "all"; // "legacy", "oring", "oring-rear", "oring-front", "oring-cover"
+oring_test_depth = print_bolt_oring_depth;
+print_test_tube_dia = 4.0; // C5 socket for nominal 4mm OD PTFE; verify fit and seal physically
 
 num_steps = 7;
 step_size = 0.1;
@@ -422,6 +425,164 @@ module piece_interlock_recess() {
 // PLATE ASSEMBLIES
 // ========================
 
+// C5 is separate from the unchanged C3 diameter-fit test.
+// Heights preserve the enclosure's 0.2mm layer phase, not its full height.
+oring_front_h = split_z - 64;                     // 16.7: front baffle-down
+oring_rear_h = enclosure_depth - split_z - 114;   // 10.3: back-face-down
+oring_fixture_r = 18;
+oring_cord_radius = 14.5; // About 91mm of 3mm cord; measure the printed groove before cutting
+oring_cord_offset = oring_cord_radius - (bolt_inset - tongue_inset);
+oring_test_depths = [print_bolt_oring_depth]; // One confirmation cap follows the C4 + C5 offset.
+oring_tube_xy = [-5,8];
+oring_cord_outlet_xy = [-oring_cord_offset-19,0];
+oring_bolt_outlet_xy = [-9,-8];
+oring_outlet_dia = 2;
+oring_finger_r = 7;
+oring_cover_depth = 6;
+oring_cover_floor = 2;
+oring_cover_wall = 2;
+oring_cover_h = oring_cover_depth + oring_cover_floor;
+test_tube_socket_depth = 7;
+test_tube_transition_h = 1.2;
+test_tube_feed_dia = 2;
+
+module test_tube_socket(diameter=print_test_tube_dia) {
+    assert(diameter > test_tube_feed_dia &&
+           (diameter-test_tube_feed_dia)/2 <= test_tube_transition_h+0.000001,
+           "Tube socket transition must narrow at no more than 45 degrees");
+    translate([0,0,-0.1]) cylinder(d=diameter, h=test_tube_socket_depth+0.1);
+    translate([0,0,test_tube_socket_depth])
+        cylinder(d1=diameter, d2=test_tube_feed_dia, h=test_tube_transition_h);
+    translate([0,0,test_tube_socket_depth+test_tube_transition_h-0.01])
+        cylinder(d=test_tube_feed_dia,
+                 h=oring_rear_h-test_tube_socket_depth-test_tube_transition_h+0.11);
+}
+
+module oring_test_label(txt) {
+    difference() {
+        translate([-19,-28,0]) cube([38,12,2.4]);
+        translate([0,-22,1.4])
+            linear_extrude(height=1.1)
+                offset(r=0.12)
+                    text(txt, size=4.5, spacing=1.1, halign="center", valign="center",
+                         font="DejaVu Sans:style=Bold");
+    }
+}
+
+module oring_test_seal_profile(width) {
+    translate([-oring_cord_offset,0])
+    difference() {
+        circle(r=oring_cord_radius+width/2);
+        circle(r=oring_cord_radius-width/2);
+    }
+}
+
+module oring_test_body(height) {
+    // A convex outline lets guard tape follow the whole external mating seam.
+    hull() {
+        translate([-oring_cord_offset,0,0]) cylinder(r=oring_fixture_r, h=height);
+        translate([oring_cord_outlet_xy[0],oring_cord_outlet_xy[1],0])
+            cylinder(r=oring_finger_r, h=height);
+    }
+}
+
+module oring_test_bolt_cover() {
+    $fn = 100;
+    difference() {
+        hull() {
+            cylinder(r=print_counterbore_dia/2+oring_cover_wall, h=oring_cover_h);
+            translate([oring_bolt_outlet_xy[0],oring_bolt_outlet_xy[1],0])
+                cylinder(r=oring_finger_r, h=oring_cover_h);
+        }
+        translate([0,0,oring_cover_floor]) hull() {
+            cylinder(d=print_counterbore_dia, h=oring_cover_depth+0.1);
+            translate([oring_bolt_outlet_xy[0],oring_bolt_outlet_xy[1],0])
+                cylinder(d=oring_outlet_dia, h=oring_cover_depth+0.1);
+        }
+        translate([oring_bolt_outlet_xy[0],oring_bolt_outlet_xy[1],-0.1])
+            cylinder(d=oring_outlet_dia, h=oring_cover_floor+0.2);
+    }
+}
+
+module oring_test_front(depth=print_bolt_oring_depth) {
+    $fn = 100;
+    assert(oring_front_h-insert_depth >= 4, "C5 blind-pocket floor must remain at least 4mm");
+    assert(insert_depth - depth >= 8.3 - 0.001,
+           "C5 blind pocket cannot fit 8mm insert + 0.2mm inset + 0.1mm spare");
+    echo(str("C5 CAP: depth=", depth, "mm; squeeze=", 100*bolt_oring_squeeze(depth),
+             "%; conservative fill=", 100*bolt_oring_fill(depth), "%; ",
+             bolt_oring_coupon_validated && abs(depth-print_bolt_oring_depth) < 0.000001 ?
+             "matches the user-tested seal setting" :
+             "WARNING: C5 depth has not been print-validated"));
+    difference() {
+        union() {
+            oring_test_body(oring_front_h);
+            translate([0,0,oring_front_h-0.01])
+                linear_extrude(height=tongue_height+0.01) oring_test_seal_profile(tongue_width);
+            oring_test_label(str("C5 ", depth));
+        }
+        translate([0,0,oring_front_h - insert_depth])
+            cylinder(d=insert_dia, h=insert_depth + 0.1);
+        translate([0,0,oring_front_h]) pillar_oring_recess(depth);
+    }
+}
+
+module oring_test_rear() {
+    $fn = 100;
+    assert(oring_rear_h-tongue_height-seal_depth >= 4,
+           "C5 cord-groove floor must remain at least 4mm");
+    assert((oring_cord_radius-print_groove_w/2)*cos(180/100) -
+           norm(oring_tube_xy+[oring_cord_offset,0]) - print_test_tube_dia/2 >= 2,
+           "C5 tube socket must retain at least 2mm to the cord groove");
+    assert(norm(oring_tube_xy)-(bolt_dia+print_test_tube_dia)/2 >= 2,
+           "C5 tube socket must retain at least 2mm to the bolt passage");
+    echo(C5_TUBE=[print_test_tube_dia,oring_tube_xy,test_tube_socket_depth,
+                  test_tube_transition_h,test_tube_feed_dia]);
+    echo(C5_OUTLETS=[oring_cord_outlet_xy,oring_bolt_outlet_xy,oring_outlet_dia,
+                    oring_finger_r,print_counterbore_dia,oring_cover_h,
+                    oring_cover_floor,oring_cover_wall]);
+    echo(C5_JOINT=[oring_fixture_r,oring_cord_radius,oring_cord_offset,
+                  print_groove_w,tongue_width,tongue_height,seal_depth]);
+    echo(C5_DEPTHS=oring_test_depths);
+    difference() {
+        union() {
+            oring_test_body(oring_rear_h);
+            translate([0,0,oring_rear_h]) rotate([180,0,0]) pillar_oring_boss();
+            oring_test_label("C5 REAR");
+        }
+        translate([0,0,-0.1]) cylinder(d=bolt_dia, h=oring_rear_h + 3.2);
+        // Terminate under the guarded cover, never outside its rim.
+        rotate([90,0,90]) linear_extrude(height=print_counterbore_dia/2+1)
+            polygon([[-1,-0.1],[1,-0.1],[0,1]]);
+        // Open annular pressure chamber feeds the outside of the test boss.
+        translate([0,0,oring_rear_h - 1]) difference() {
+            translate([-oring_cord_offset,0,0]) cylinder(r=12, h=1.1);
+            translate([0,0,-0.1]) cylinder(r=pillar_interlock_dia/2, h=1.3);
+        }
+        // Actual cord joint: same width/depth, early alignment and simultaneous closure.
+        translate([0,0,oring_rear_h - tongue_height - seal_depth])
+            linear_extrude(height=tongue_height+seal_depth+0.1)
+                oring_test_seal_profile(print_groove_w);
+        // Pressure reaches the inner side of the cord without relying on face roughness.
+        translate([-oring_cord_offset-13,-0.5,oring_rear_h-1]) cube([1.2,1,1.1]);
+        // Collect the outside of the cord at one underside finger outlet.
+        translate([oring_cord_outlet_xy[0],-0.5,oring_rear_h-1])
+            cube([-oring_cord_offset-oring_cord_radius-print_groove_w/2+0.1-
+                  oring_cord_outlet_xy[0],1,1.1]);
+        translate([oring_cord_outlet_xy[0],oring_cord_outlet_xy[1],-0.1])
+            cylinder(d=oring_outlet_dia, h=oring_rear_h+0.2);
+        translate([oring_tube_xy[0],oring_tube_xy[1],0]) test_tube_socket();
+    }
+}
+
+module plate_oring() {
+    oring_test_rear();
+    for (i=[0:len(oring_test_depths)-1])
+        translate([50*(i+1),0,0])
+            oring_test_front(oring_test_depths[i]);
+    translate([50*(len(oring_test_depths)+1),0,0]) oring_test_bolt_cover();
+}
+
 // Compute actual bar depths for layout spacing
 _fd_a1_d = cell_size(nom_m4_heatset);
 _fd_a2_d = cell_size(nom_m3_heatset);
@@ -475,6 +636,7 @@ module plate_mating() {
 // All plates arranged with correct spacing. Load in slicer,
 // separate objects, and orient each plate as needed.
 
+module legacy_tests() {
 plate_facedown();
 
 _y2 = _fd_total + bar_gap;
@@ -485,6 +647,18 @@ translate([0, _y3, 0]) plate_horizontal();
 
 _y4 = _y3 + _hz_d + bar_gap;
 translate([0, _y4, 0]) plate_mating();
+}
+
+if (test_group == "all") {
+    legacy_tests();
+    translate([16,220,0]) plate_oring();
+} else if (test_group == "legacy") legacy_tests();
+else if (test_group == "oring") plate_oring();
+else if (test_group == "oring-rear") oring_test_rear();
+else if (test_group == "oring-front") oring_test_front(oring_test_depth);
+else if (test_group == "oring-cover") oring_test_bolt_cover();
+else if (test_group == "none") {}
+else assert(false, str("Unknown test_group: ", test_group));
 
 // ========================
 // PRINT & TEST INSTRUCTIONS

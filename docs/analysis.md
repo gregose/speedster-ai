@@ -1,6 +1,27 @@
 # Design Analysis — SpeedsterAI
 
-This document verifies that the SpeedsterAI enclosure design is mechanically sound, dimensionally correct, and acoustically faithful to Paul Carmody's original Speedster specification.
+This document records dimensional, mechanical and acoustic verification, with the limits of each check.
+
+## Rear-bolt seal verification
+
+Boss-face O-rings seal the bolt passages inside the perimeter cord without changing the calibrated joint, alignment or hard stops. See [design details](design.md#rear-enclosure-bolt-o-rings-c5-selected-depth) for the locator, bore and insert clearances.
+
+| Quantity | Current value |
+|---|---|
+| O-ring | Measured 2.05mm section; ID assumed 6mm |
+| Cord | Measured 2.85–2.90mm; 2.85mm used in calculations |
+| Recess depth | 3.0mm = 2.2mm cord space + 0.8mm offset |
+| Closed O-ring gap | 1.39mm |
+| Calculated O-ring squeeze / conservative fill | About 32% / 101% |
+| Calculated contact before closure | Cord 0.65mm; O-ring 0.66mm |
+
+**Physical result:** The 3.0mm C5 cap brought both seals into contact at about the same gap and sealed well under gentle mouth-blowing. O-ring-only closure was flush all round; both-seal closure was flush at the bolt and its sides. Cord-only far-end lift is expected from the roughly 7.5mm eccentric cord load on the single-bolt fixture, not an over-tight groove. These observations do not establish a pressure rating, leak rate or full-enclosure seal.
+
+The model recognizes this tested setting rather than widening general squeeze/fill limits. Positive squeeze, locator clearance, insert-pocket length and pillar wall remain asserted; changed material or settings require C4 tuning followed by one C5 confirmation at the derived depth.
+
+`validate_oring.py` checks the local boss/bore/root geometry, C5 closure and hardware clearances, printability, inlet walls and guarded air paths. Its ideal seal barriers test path isolation, not rubber deformation; the [physical baseline and finger-outlet checks](printing.md#c5-cord-and-o-ring-test) remain necessary.
+
+**Whole-STL comparison remains inconclusive:** the original print-validated baseline meshes are non-manifold and their Boolean imports change volume. The [regression tools](development.md#o-ring-checks-and-geometric-stl-regression) preserve those references and report that limitation rather than treating repaired meshes or diagnostic differences as acceptance.
 
 ## 1. Acoustic Fidelity to Carmody's Design
 

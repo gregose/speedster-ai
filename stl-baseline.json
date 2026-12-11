@@ -1,0 +1,9 @@
+{
+  "commit": "ba493ae1e5683d620252bb503e5b9ce3ce26fac2",
+  "description": "User-identified print-validated committed artifacts; never substitute regenerated source or repaired meshes.",
+  "sha256": {
+    "models/speedster-ai-front.stl": "ec76961e49b0fea9a480f9bbc0260f697a86ba9c81442c4acb5146e3448c3cf2",
+    "models/speedster-ai-back.stl": "c12d329fe1329fc773f44b0fba5a4fdd48f51dfc976a55b61cfee59f5ad70191"
+  },
+  "back_export_transform": "(x, y, z) -> (x, -y, -z)"
+}

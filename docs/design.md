@@ -58,8 +58,8 @@ Spoke-to-pillar stiffening rib pattern on the inner baffle surface to reduce pan
 Front/back split at z=80.7mm with integral tongue-and-groove seal joint. The split plane is aligned with the port tube front end so the port stays entirely in the back half.
 
 - **Tongue:** 3mm wide × 4mm tall ridge on front half, centered 5mm from outer wall
-- **Groove:** 3.6mm wide × 5mm deep channel in back half (0.3mm clearance per side)
-- **Seal:** Closed-cell foam tape or TPU filament bead in groove bottom (1mm extra depth below tongue)
+- **Groove:** 3.3mm wide × 6.2mm deep channel in back half (0.15mm clearance per side)
+- **Seal:** Nominal 3mm rubber cord, measured at 2.85–2.90mm (2.85mm used in calculations), with 2.2mm below the closed tongue. This print-validated joint is unchanged.
 
 Provides X-Y self-alignment during assembly plus airtight seal when compressed.
 
@@ -71,6 +71,23 @@ Provides X-Y self-alignment during assembly plus airtight seal when compressed.
 - **Alignment** — interlock boss (back half) / recess (front half) at each pillar for shear-resistant registration
 
 Back pillars extend 30mm past the split face with a 15° taper (30mm cone) blending into the inner wall. This covers the bolt through-hole and distributes load.
+
+### Rear enclosure-bolt O-rings (C5-selected depth)
+
+The perimeter cord runs outside the bolt passages, leaving an air path through them. Individual boss-face O-rings close that path without rerouting the cord or changing the calibrated alignment surfaces and hard stops.
+
+Each rear boss locates a kit NBR ring with **2.05mm measured section; ID remains assumed at 6mm**. Assemble rear back-face-down: load the perimeter cord and eight rings on the upward-facing collars, then lower the front. Do not use grease or adhesive for positioning. The front tweeter washer/O-ring arrangement is untouched.
+
+- Boss OD remains 10mm, projection 1.61mm; front recess OD remains 10.4mm. Hard stops and the split plane do not move.
+- `print_bolt_oring_depth = print_seal_depth + print_bolt_oring_offset`: the 2.2mm cord space plus the tested 0.8mm offset gives **3.0mm**. Closed ring gap is 1.39mm, giving about 32% calculated squeeze and 101% conservative fill.
+- The 0.8mm offset comes from the user's successful combined-seal C5 test, not a higher universal squeeze/fill limit. With the current material, calculated first contact is 0.65mm before closure for the cord and 0.66mm for the O-ring; a groove-depth retune carries both together. Different material still needs C4 followed by one C5 confirmation at the derived depth.
+- The rear locator is Ø5.7 × 1.0mm (`print_bolt_oring_locator_dia`, `print_bolt_oring_locator_h`), with a 0.6mm radial wall. It locates rather than carries clamp load. Ring ID and hardness remain unmeasured.
+- One Ø4.5 passage continues through the collar, boss and root. The root overlaps the rear pillar by 0.2mm, eliminating the shallow under-boss void while preserving the front insert pocket and its blind bottom.
+- The 8mm insert has 1.0mm spare depth when flush, 0.8mm when seated 0.2mm deeper. Collar-to-insert clearance is 0.39/0.59mm respectively. Recess radial pillar wall remains at least 2.8mm. These clearances do not establish insert pull-out strength.
+
+The measured sizes affect calculations, not plastic geometry. The model recognizes only the recorded C5-tested seal stack; other settings emit an explicit unvalidated-setting warning. Positive squeeze, locator clearance, finite insert-pocket length and pillar-wall assertions remain enforced. The former 30% squeeze/85% fill assertions are not replaced with wider limits.
+
+The rear prints collar-up with vertical bore/walls and no new unsupported collar underside; the front recess is an upward-opening pocket. The user's gentle-puff result selects this depth but does not certify full-enclosure sealing, clamp strength or worst-offset capture. See the [C5 procedure](printing.md#c5-cord-and-o-ring-test). C3 remains the original independent diameter-fit test.
 
 ## Bolt Counterbore Landing
 
