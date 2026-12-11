@@ -248,7 +248,7 @@ Added a standalone tolerance test (`tolerance-test.scad`) to calibrate all fit-c
 | Tongue | 3mm wide × 4mm tall | Self-aligning seal joint |
 | Groove | 3.6mm wide × 5mm deep | 0.3mm clearance + 1mm seal depth |
 | Interlock | 10mm dia × 2mm boss/recess | Boss on back, recess on front |
-| Crossover PCB | 92 × 126 mm, 3 holes per board | Holes: [43,5], [87,121], [5,121] |
+| Crossover PCB | 92 × 126 mm, 3 holes per board | LP holes: [43,5], [87,121], [5,121]; HP holes: [43,5], [87,121], [87,5] |
 | Crossover z_start | 90 mm | Clears woofer depth (89.5mm) with 0.5mm margin |
 | Crossover y_top | 26 mm | Inductor clears port by 3mm |
 | Crossover face | ±49.6 mm from center | Corner-aware envelope positioning |
@@ -347,6 +347,13 @@ speedster-ai/
 - **Fix:** new `max_wall_x_in_boss()` (same nine samples as `min_wall_x_in_boss()`, via a shared `boss_wall_x_samples()`) and `xover_boss_wall_embed = 0.5`. `xover_bosses()` now ends each boss at `max_wall_x_in_boss() + xover_boss_wall_embed`. The PCB face plane (±49.566mm) and insert pockets stay on `min_wall_x_in_boss()` and do not move.
 - **Guards:** `assert(boss_len <= brace_avail)` so a brace can never be clamped flatter than 45°, and an outer-wall guard (`outer_wall_x_at()`, corner-aware) that keeps at least `xover_boss_min_skin = 2mm` of wall outside the embedded end at the boss's back rim and the brace's far end. Worst margin 3.44mm (boss at z = 133 / 139).
 - **Result:** new `hw` 74.53 / 68.41 / 67.25 / 58.68mm for the bosses at z = 95 / 133 / 139 / 177. The back-half STL gains 99.1mm³ of material, all inside per-boss masks (`xover_boss_embed_regions()` in `oring-diff-regions.scad`), with nothing removed or changed elsewhere. Only `models/speedster-ai-back.stl` and the component-fit renders change.
+
+**HP board: top-rear screw moved to the bottom-front hole (#20):** the boards are installed LP first, then HP, and once the LP board is in, a screwdriver can't reach the HP board's top-rear standoff screw at PCB hole (5,121) (z = 177, y = 21). The HP board now takes its third screw at hole (87,5) (z = 95, y = −95), nearest the baffle, where the body widens and access is fine. The unused standoff and insert pocket at z = 177 are removed rather than kept as a screwless rest, because the board is more likely to buzz against a standoff it isn't fastened to; leaving the board's top-rear corner unsupported is accepted. The LP board is unchanged.
+
+- **Fix:** the single `xover_holes` list became `xover_holes_lp = [[43,5],[87,121],[5,121]]` and `xover_holes_hp = [[43,5],[87,121],[87,5]]`, selected by `xover_holes_for(sign)`. `xover_pcb_face_x_abs()`, `xover_bosses()` and `xover_insert_pockets()` all go through it. The PCB face plane stays at ±49.566mm because the LP standoff at z = 177 still sets it. The new boss has the same end and brace as its z = 95 neighbour (`hw` 74.53mm, 45° brace, 3.96mm of outer wall left).
+- **Clearance:** the maintainer confirmed on the real board that the new standoff and M3 screw clear resistor R2. Its envelope near hole (87,5) covers only the resistor's lead, so the modelled geometry does not overlap and the component envelopes are unchanged in this step. A one-off check against the validation envelopes found the standoff 21.6mm from the woofer, at least 50mm from everything else except the HP crossover, where it only touches the PCB face; the components lie on the cavity side of the board, with the nearest 1.57mm from the standoff. All eight M4 bolt bores stay free of material.
+- **Result:** the back-half STL gains 3443mm³ at the new standoff and loses 687mm³ at the old one, with nothing changed outside those two regions. The masks for the baseline comparison (`xover_standoff_region()` in `oring-diff-regions.scad`) cover both. Only `models/speedster-ai-back.stl` and the component-fit renders change.
+- **Doc note:** `docs/printing.md` step 7 is written from the assembler's viewpoint (+X on the left) and stays as is; only the standoff counts and the unused HP hole were updated.
 
 ## Open Items / Future Work
 

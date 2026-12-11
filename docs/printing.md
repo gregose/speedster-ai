@@ -129,8 +129,8 @@ If a test leaks, cover both outlets again: continued leakage implicates the fixt
 3. Install M4 heat-set inserts into front half pillars (8× for enclosure bolts)
 4. Install M4 heat-set inserts into woofer screw holes (4× from front face)
 5. Install M4 heat-set inserts into tweeter recess floor (4× from recess)
-6. Install M3 heat-set inserts into crossover boss holes (6× per side wall, from cavity)
-7. Mount HP crossover board on left wall, LP board on right wall, with M3 standoff screws
+6. Install M3 heat-set inserts into crossover boss holes (3× per side wall, 6 total, from cavity)
+7. Mount the LP crossover board on the right wall (−X) first, then the HP board on the left wall (+X), with 3 M3 standoff screws each. The HP board uses its holes at PCB (43,5), (87,121) and (87,5), the last being the bottom-front hole nearest the baffle; its top-rear hole at (5,121) has no standoff and stays unused. The LP board uses (43,5), (87,121) and (5,121).
 8. Run speaker wire from back to front through split plane
 9. With the rear back-face down, place the 3mm cord in its existing groove and eight tested 6×2 rings over the rear locating collars; no grease or adhesive
 10. Add polyfill loosely to cavity

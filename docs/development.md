@@ -84,7 +84,7 @@ python3 stl_regression.py
 
 `validate_oring.py` checks the rear collar/bore/root geometry, C4-to-C5 depth coupling, retained clearance guards, and the C5 insert/bolt stack, printability and guarded air paths. Its ideal seal barriers do not certify rubber deformation, physical sealing or clamp strength.
 
-`stl-baseline.json` pins the print-validated commit and original STL hashes. `stl_regression.py` verifies those artifacts and re-exports their source; `diff_stl.py` compares added and removed material in fixed export coordinates against the bounded masks in `oring-diff-regions.scad` (the bolt boss-face O-ring regions and the crossover boss wall-side end regions). Never repair or replace the baseline to obtain a pass.
+`stl-baseline.json` pins the print-validated commit and original STL hashes. `stl_regression.py` verifies those artifacts and re-exports their source; `diff_stl.py` compares added and removed material in fixed export coordinates against the bounded masks in `oring-diff-regions.scad` (the bolt boss-face O-ring regions, the crossover boss wall-side end regions, and the HP standoff that moved from its top-rear hole to its bottom-front hole). Never repair or replace the baseline to obtain a pass.
 
 Reports, diagnostic solids and preview SCADs go under `tmp/stl-regression/`. Exit **0** means accepted geometry, **1** means an out-of-region change, and **2** means inconclusive input; invalid or volume-changing imports cannot pass. The current whole-STL comparison is **inconclusive** because the baseline meshes are non-manifold.
 

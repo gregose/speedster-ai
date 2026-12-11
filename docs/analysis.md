@@ -152,12 +152,16 @@ Crossover PCBs mount vertically on the left and right inner side walls via cylin
 
    | Boss centre z | Wall x at centre (old end) | New end `hw` | Added length | Outer wall left outside the end (min over rim and brace far end) |
    |---|---|---|---|---|
-   | 95 (LP + HP) | 73.34 | 74.53 | 1.18mm | 3.96mm |
-   | 133 (LP) | 66.95 | 68.41 | 1.46mm | 3.44mm |
-   | 139 (HP) | 65.75 | 67.25 | 1.51mm | 3.44mm |
-   | 177 (LP + HP) | 56.89 | 58.68 | 1.79mm | 4.38mm |
+   | 95 (LP top, HP top and bottom) | 73.34 | 74.53 | 1.18mm | 3.96mm |
+   | 133 (LP bottom) | 66.95 | 68.41 | 1.46mm | 3.44mm |
+   | 139 (HP bottom) | 65.75 | 67.25 | 1.51mm | 3.44mm |
+   | 177 (LP top) | 56.89 | 58.68 | 1.79mm | 4.38mm |
 
    The model asserts that at least 2mm of outer wall remains and that no brace is clamped (`boss_len ≤ brace_avail`, tightest at z = 177: 9.11 vs 12.5mm). The PCB face plane (±49.566mm) and insert pockets are unchanged. Measured on the exported back-half mesh against the previous export, the change adds 99.1mm³ (about 100mm³ predicted), all inside the six boss rim regions and nothing is removed.
+
+4. **Per-board hole sets:** the two boards no longer use the same three holes. LP keeps `[43,5], [87,121], [5,121]`; HP uses `[43,5], [87,121], [87,5]`. The HP board's top-rear screw (hole (5,121), z = 177, y = 21) can't be reached with a screwdriver once the LP board is installed, so it moved to its bottom-front hole (87,5) at z = 95, y = −95, and the unused standoff and insert pocket there were removed. This leaves the HP boss ends at z = 95 (top and bottom, `hw` 74.53mm) and z = 139 (bottom); the LP boss at z = 177 is unchanged. Only that LP standoff sets the PCB face plane (±49.566mm), so the board does not move.
+
+   One-off checks on the exported back half and the component envelopes: the new standoff (3443mm³) is 21.6mm from the woofer envelope and at least 50mm from the LP crossover, tweeter, port tube and binding-post envelopes (the search limit). Against the HP crossover envelope it only touches the PCB face; the envelope's component-side volume (x < 48mm) is 1.57mm clear of the standoff, so nothing but the board lies between them. The only modeled component near hole (87,5) is the lead of resistor R2, and a check on the real board confirmed that the standoff and M3 screw clear it. The M4 bolt bores are free of material (0.000mm³ inside every bore, undersized by 0.1mm, for the back half before and after the move). The measured change is +3443mm³ at the new standoff and −687mm³ at the old one, with nothing else changed.
 
 These features ensure the bosses print cleanly without slicer-generated support material.
 
