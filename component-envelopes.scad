@@ -579,7 +579,8 @@ module validate_clearances() {
 
     // --- Binding posts fit within cavity ---
     bp_inner_back_z = enclosure_depth - wall;
-    cavity_hw_at_bp = inner_half_w_at(bp_inner_back_z);
+    cavity_hw_at_bp = inner_half_w_at(bp_inner_back_z)
+                    - cavity_back_inset_at(bp_inner_back_z);
     assert(bp_spacing/2 + bp_env_shaft_dia/2 <= cavity_hw_at_bp,
         str("FAIL: Binding post extends past cavity width at back wall"));
 

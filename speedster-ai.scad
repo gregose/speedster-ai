@@ -59,6 +59,8 @@ target_volume_liters = 5.5;
 wall = 10;                // PETG wall thickness (mm)
 cavity_floor_taper = 5;   // Extra wall inset at cavity floor (mm) — tapers to 0
                           // over this distance to soften solid→hollow FDM transition
+cavity_back_taper = 5;    // Extra wall inset at inner back wall (mm) — tapers to 0
+                          // toward the cavity to soften solid→hollow FDM transition
 
 // --- Baffle (front face) dimensions ---
 baffle_width = 180;       // External width at front (mm)
@@ -326,6 +328,12 @@ function cavity_floor_inset_at(z) =
         wall * (1 - (z - wall) / cavity_floor_taper)
     : 0;
 
+// Extra inset near the inner back wall to soften the solid→hollow FDM transition.
+function cavity_back_inset_at(z) =
+    (cavity_back_taper > 0 && z > enclosure_depth - wall - cavity_back_taper) ?
+        wall * (1 - ((enclosure_depth - wall) - z) / cavity_back_taper)
+    : 0;
+
 // Inner cavity cross-section (inset by wall thickness)
 // Also applies roundover profile so wall thickness stays uniform
 module inner_cross_section_at(z) {
@@ -338,8 +346,9 @@ module inner_cross_section_at(z) {
     
     ri = roundover_inset_at(z);
     fi = cavity_floor_inset_at(z);
-    w = w_outer - 2 * wall - 2 * ri - 2 * fi;
-    h = h_outer - 2 * wall - 2 * ri - 2 * fi;
+    bi = cavity_back_inset_at(z);
+    w = w_outer - 2 * wall - 2 * ri - 2 * fi - 2 * bi;
+    h = h_outer - 2 * wall - 2 * ri - 2 * fi - 2 * bi;
     r = max(1, r_outer - wall);
     r_safe = min(r, max(0.1, w/2 - 0.1), max(0.1, h/2 - 0.1));
     

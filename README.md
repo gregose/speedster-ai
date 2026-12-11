@@ -13,7 +13,7 @@ A 3D-printable [OpenSCAD](https://openscad.org/) enclosure for Paul Carmody's [S
 
 **Every feature is designed for FDM.** The curved enclosure shape looks organic, but every surface was constrained for printability. The front roundover follows a [cubic Hermite spline](docs/design.md#front-edge-roundover) tuned to exactly 45° maximum overhang. Port flares, crossover bosses, and pillar braces all print without supports. A [tolerance test print](docs/printing.md#tolerance-test-print) calibrates every fit-critical dimension to your specific printer before committing to the full build.
 
-**Acoustic fidelity to Carmody's design.** Same drivers, same crossover, same port tuning — the enclosure is the only thing that changed. Internal volume is [verified at 5.68L net](docs/analysis.md) (Carmody spec: 5.5L). The port dimensions are unchanged. What the original *couldn't* do: a 20mm baffle roundover for diffraction control, curved walls to break up standing waves, and port entry/exit flares to reduce chuffing. A [validation suite](docs/development.md#validating-the-design) runs at every build to verify all clearances and component fits.
+**Acoustic fidelity to Carmody's design.** Same drivers, same crossover, same port tuning — the enclosure is the only thing that changed. Internal volume is approximately [5.64L net / 5.31L effective](docs/analysis.md) after the rear-wall taper (Carmody spec: 5.5L). The port dimensions are unchanged. What the original *couldn't* do: a 20mm baffle roundover for diffraction control, curved walls to break up standing waves, and port entry/exit flares to reduce chuffing. A [validation suite](docs/development.md#validating-the-design) runs at every build to verify all clearances and component fits.
 
 | Exploded Front | Exploded Back |
 |----------------|---------------|
@@ -27,7 +27,7 @@ A 3D-printable [OpenSCAD](https://openscad.org/) enclosure for Paul Carmody's [S
 
 | | Original (Carmody) | SpeedsterAI |
 |---|---|---|
-| Internal volume | 5.5 L | 5.68 L net / ~5.35 L effective |
+| Internal volume | 5.5 L | ~5.64 L net / ~5.31 L effective |
 | Port | 1.375" dia × 4.5" long | Same + entry bell / exit chamfer |
 | Woofer | Tang Band W4-1720 | Same (heat-set inserts) |
 | Tweeter | Fountek NeoCD1.0 | Same (heat-set inserts) |

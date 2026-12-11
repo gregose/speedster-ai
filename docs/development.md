@@ -46,7 +46,7 @@ Alternatively, in the OpenSCAD GUI, uncomment ONE export option at the bottom of
 
 ### Adjusting Volume
 
-Change `enclosure_depth` (currently 205mm). The echo block reports estimated volume. Each 1mm of depth change ≈ 0.033L. Current verified gross volume is 5.86L (via STL export); net is 5.68L after port/pillar displacement; effective air volume is ~5.35L after subtracting crossover component displacement (~0.33L). Note: the SCAD Simpson's rule overestimates by ~0.08L because it uses only 3 sample points and doesn't fully capture the roundover zone.
+Change `enclosure_depth` (currently 205mm). The echo block reports estimated volume. Each 1mm of depth change ≈ 0.033L. The measured `inner_cavity()` mesh is 5.821L gross after the 5mm rear-wall taper (5.838L before it); the net estimate is ~5.64L and the effective air volume is ~5.31L after the estimated 0.33L crossover displacement. The SCAD Simpson's rule echo does not include the cavity floor/back insets and overestimates by about 0.08L because it uses only 3 sample points and doesn't fully capture the roundover zone. For precise volume changes, export `inner_cavity()` with `validation_export=1` and measure the STL mesh.
 
 ### Validating the Design
 
@@ -84,7 +84,7 @@ python3 stl_regression.py
 
 `validate_oring.py` checks the rear collar/bore/root geometry, C4-to-C5 depth coupling, retained clearance guards, and the C5 insert/bolt stack, printability and guarded air paths. Its ideal seal barriers do not certify rubber deformation, physical sealing or clamp strength.
 
-`stl-baseline.json` pins the print-validated commit and original STL hashes. `stl_regression.py` verifies those artifacts and re-exports their source; `diff_stl.py` compares added and removed material in fixed export coordinates against the bounded masks in `oring-diff-regions.scad` (the bolt boss-face O-ring regions, the crossover boss wall-side end regions, and the HP standoff that moved from its top-rear hole to its bottom-front hole). Never repair or replace the baseline to obtain a pass.
+`stl-baseline.json` pins the print-validated commit and original STL hashes. `stl_regression.py` verifies those artifacts and re-exports their source; `diff_stl.py` compares added and removed material in fixed export coordinates against the bounded masks in `oring-diff-regions.scad` (the bolt boss-face O-ring regions, the crossover boss wall-side end regions, the HP standoff that moved from its top-rear hole to its bottom-front hole, and the inner back-wall taper band). Never repair or replace the baseline to obtain a pass.
 
 Reports, diagnostic solids and preview SCADs go under `tmp/stl-regression/`. Exit **0** means accepted geometry, **1** means an out-of-region change, and **2** means inconclusive input; invalid or volume-changing imports cannot pass. The current whole-STL comparison is **inconclusive** because the baseline meshes are non-manifold.
 

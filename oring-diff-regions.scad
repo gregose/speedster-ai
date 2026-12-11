@@ -4,7 +4,7 @@
 //   back:  the bolt boss-face O-ring locator annuli, the crossover boss
 //          wall-side ends extended into the side wall (one box per boss), and
 //          the two HP crossover standoff regions (removed (5,121), added
-//          (87,5)).
+//          (87,5)); the rear inner-cavity taper band.
 // These are masks, not edits to or replacements for the baseline artifacts.
 include <speedster-ai.scad>
 render_mode = 99;
@@ -51,6 +51,27 @@ module xover_standoff_region(sign, hole) {
         cube([hi - lo, 2*br + 1, z1 - z0]);
 }
 
+// Back inner-cavity taper band. The two side strips and two top/bottom strips
+// cover the changed shell, from 0.5mm outside the untapered cavity to 2mm
+// inside the maximum 10mm inset, including corner-rounding variation.
+// Model coordinates, inside the export rotation.
+module cavity_back_taper_region() {
+    z0 = enclosure_depth - wall - 7.5;
+    z1 = enclosure_depth - wall + 0.2;
+    hw = inner_half_w_at(z0) + 0.5;
+    hh = inner_half_h_at(z0) + 0.5;
+    inset_inner = inner_half_w_at(z1) - wall - 2.0;
+    top_inner = inner_half_h_at(z1) - wall - 2.0;
+    translate([-hw, -hh, z0]) cube([hw - inset_inner, 2*hh, z1-z0]);
+    translate([inset_inner, -hh, z0]) cube([hw - inset_inner, 2*hh, z1-z0]);
+    translate([-hw, -hh, z0]) cube([2*hw, hh - top_inner, z1-z0]);
+    translate([-hw, top_inner, z0]) cube([2*hw, hh - top_inner, z1-z0]);
+    translate([-hw, -hh, z0]) cube([hw - inset_inner, hh - top_inner, z1-z0]);
+    translate([inset_inner, -hh, z0]) cube([hw - inset_inner, hh - top_inner, z1-z0]);
+    translate([-hw, top_inner, z0]) cube([hw - inset_inner, hh - top_inner, z1-z0]);
+    translate([inset_inner, top_inner, z0]) cube([hw - inset_inner, hh - top_inner, z1-z0]);
+}
+
 if (half == "front")
     annulus_region(2.8, 5.25,
                    split_z-max(reference_depth,print_bolt_oring_depth)-0.01,
@@ -64,5 +85,6 @@ else if (half == "back")
         xover_boss_embed_regions(+1);
         xover_standoff_region(+1, [5, 121]);  // HP top-rear standoff removed
         xover_standoff_region(+1, [87, 5]);   // HP bottom-front standoff added
+        cavity_back_taper_region();
     }
 else assert(false, str("Unknown half: ", half));

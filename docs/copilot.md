@@ -219,7 +219,7 @@ Added a standalone tolerance test (`tolerance-test.scad`) to calibrate all fit-c
 **Validation results:**
 - 20/20 assertions PASS (was 13 + 1 warning)
 - 21/21 geometric checks PASS (6 containment + 15 collision)
-- Net volume: 5.68L net / 5.35L effective (after ~0.33L crossover displacement) — verified via STL export (5.86L gross cavity).
+- Net volume: ~5.64L net / ~5.31L effective (after ~0.33L crossover displacement); the measured cavity mesh is 5.821L gross after the 5mm rear-wall taper.
 
 **What stayed the same:** Baffle dimensions (180×264mm), back dimensions (118×211mm), wall thickness (10mm), taper power (2.0), driver positions, port dimensions, all driver mounting hardware, tongue-and-groove seal, pillar system, bolt pattern.
 
@@ -251,13 +251,14 @@ Added a standalone tolerance test (`tolerance-test.scad`) to calibrate all fit-c
 | Crossover PCB | 92 × 126 mm, 3 holes per board | LP holes: [43,5], [87,121], [5,121]; HP holes: [43,5], [87,121], [87,5] |
 | Crossover z_start | 90 mm | Clears woofer depth (89.5mm) with 0.5mm margin |
 | Crossover y_top | 26 mm | Inductor clears port by 3mm |
+| Cavity back taper | 5 mm (`cavity_back_taper`) | Softens the solid-to-hollow transition at the inner back wall; measured cavity loss 0.01719L |
 | Crossover face | ±49.6 mm from center | Corner-aware envelope positioning |
 | Crossover boss wall embed | 0.5 mm (`xover_boss_wall_embed`) | Boss ends at the outermost wall point in its footprint + 0.5mm; ≥ 2mm outer wall guard (`xover_boss_min_skin`) |
 | M4 heat-set insert | Ø5.6mm × 8mm deep | Woofer, pillars, terminal plate |
 | M3 heat-set insert | Ø4.5mm × 6mm deep | Tweeter, crossover bosses |
 | M4 through-hole | Ø4.5mm | Bolt clearance holes |
-| Volume (net) | 5.68 L | Verified via STL export (5.86L gross cavity) |
-| Volume (effective) | ~5.35 L | After ~0.33L crossover component displacement |
+| Volume (net) | ~5.64 L | Reconciled from the 5.66L pre-taper estimate, less measured rear-taper loss |
+| Volume (effective) | ~5.31 L | After ~0.33L crossover component displacement |
 
 ## File Structure
 
@@ -354,6 +355,12 @@ speedster-ai/
 - **Clearance:** the maintainer confirmed on the real board that the new standoff and M3 screw clear resistor R2. Its envelope near hole (87,5) covers only the resistor's lead, so the modelled geometry does not overlap and the component envelopes are unchanged in this step. A one-off check against the validation envelopes found the standoff 21.6mm from the woofer, at least 50mm from everything else except the HP crossover, where it only touches the PCB face; the components lie on the cavity side of the board, with the nearest 1.57mm from the standoff. All eight M4 bolt bores stay free of material.
 - **Result:** the back-half STL gains 3443mm³ at the new standoff and loses 687mm³ at the old one, with nothing changed outside those two regions. The masks for the baseline comparison (`xover_standoff_region()` in `oring-diff-regions.scad`) cover both. Only `models/speedster-ai-back.stl` and the component-fit renders change.
 - **Doc note:** `docs/printing.md` step 7 is written from the assembler's viewpoint (+X on the left) and stays as is; only the standoff counts and the unused HP hole were updated.
+
+**Inner back-wall taper (#21):** the back half's solid rear wall transitioned abruptly to perimeter-only walls at the cavity's inner back plane (z=195), causing a printed layer-line bulge. Added `cavity_back_taper = 5` and `cavity_back_inset_at(z)`; the inset is subtracted from both dimensions in `inner_cross_section_at()` without adding slice boundaries or changing the corner radius. The aligned body slices produce an effective 7.2mm transition, with per-side inset 0 / 0 / 4.2 / 10mm at z≈183.5 / 187.8 / 192.1 / 195.
+
+- **Volume:** `inner_cavity()` mesh decreases from 5.837803L to 5.820615L, a measured 17.187cm³ (0.01719L) reduction. Reconciled estimates are ~5.64L net / ~5.31L effective; the SCAD Simpson's-rule echo does not account for the inset.
+- **Clearances:** HP/LP crossover envelope volumes stay at 145,635 / 177,551mm³. The PCB rear edge is 5.81mm from the added taper; the bottom-rear PCB corner remains 1.046mm clear. Port ribs are 9.57mm clear at the top and 11.99mm at the sides. The LP z=177 standoff brace is 0.98mm from the taper material with no intersection. The binding-post assert now subtracts the rear inset (41.95mm available vs 20.65mm required).
+- **Validation:** all 21 geometric checks and the assertions pass. The incremental STL difference is +17,187.44mm³, with no removed volume and no change outside the taper mask. Baseline regression remains inconclusive (exit 2) due to the baseline's pre-existing non-manifold edges; back added/removed volumes are 20,893.26 / 665.87mm³, with ~0 outside the combined mask.
 
 ## Open Items / Future Work
 
