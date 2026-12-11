@@ -258,16 +258,31 @@ module binding_post_envelopes() {
 
 
 // =============================================================================
+// CROSSOVER COMPONENT POSITIONING
+// =============================================================================
+//
+// Component centres are given in PCB coordinates (derived from the KiCad
+// .pos file, see below) and mapped into the enclosure with xover_hole_enc(),
+// the same mapping the mounting holes use. Positions therefore follow
+// xover_z_start and xover_y_top instead of being hard-coded.
+//
+// Returns [enc_z, enc_y]. sign: -1 = LP (left wall), +1 = HP (right wall).
+function xover_comp_enc(pcb_x, pcb_y, sign) = xover_hole_enc([pcb_x, pcb_y], sign);
+
+
+// =============================================================================
 // CROSSOVER PCB ENVELOPE — High-Pass (right wall, +X side)
 // =============================================================================
 //
 // Component placement from KiCad .pos file: references/speedster-crossover-top.pos
 // HP board = second 92mm of combined PCB (KiCad x=136–228)
 //
-// Coordinate mapping (HP, right wall):
+// Coordinate mapping (HP, right wall), via xover_comp_enc() — the same
+// mapping as the mounting holes (xover_hole_enc()):
 //   enc_z = xover_z_start + xover_pcb_width - pcb_x  (mirrored)
-//   enc_y = pcb_y - 100
+//   enc_y = xover_y_top - xover_pcb_height + pcb_y
 //   Components extend from PCB face toward -X (inward)
+// pcb_x = KiCad X - 136, pcb_y = -KiCad Y - 29.
 //
 // Components (6):
 //   X1  HP_INPUT     4-pos Phoenix connector  13×22mm   18mm tall
@@ -289,43 +304,50 @@ module crossover_envelope_hp() {
               xover_pcb_height,
               xover_pcb_width]);
 
+    // Component centres [enc_z, enc_y] (HP = right wall, sign +1)
+    x1 = xover_comp_enc(10, 18, +1);   // KiCad (146,-36), origin → centre
+    r1 = xover_comp_enc(57, 26, +1);   // KiCad (193,-55)
+    r2 = xover_comp_enc(79, 26, +1);   // KiCad (215,-55)
+    l1 = xover_comp_enc(15, 37, +1);   // KiCad (151,-66)
+    c2 = xover_comp_enc(68, 84, +1);   // KiCad (204,-113)
+    c1 = xover_comp_enc(18, 95, +1);   // KiCad (154,-124)
+
     // Per-component envelopes clipped to cavity interior
     intersection() {
         union() {
             // X1 — HP 4-pos Phoenix connector (13×22mm, 18mm tall)
             // PCB: (10,7) middle-top origin → center (10,18)
-            // enc_z=170, enc_y=-82
-            translate([comp_x - 18, -82 - 22/2, 170 - 13/2])
+            translate([comp_x - 18, x1[1] - 22/2, x1[0] - 13/2])
                 cube([18, 22, 13]);
 
             // R1 — 10Ω resistor MRA12 (8×44mm, 15mm tall)
-            // PCB: (57,26) center → enc_z=123, enc_y=-74
-            translate([comp_x - 15, -74 - 44/2, 123 - 8/2])
+            // PCB: (57,26) center
+            translate([comp_x - 15, r1[1] - 44/2, r1[0] - 8/2])
                 cube([15, 44, 8]);
 
             // R2 — 8Ω resistor MRA12 (8×44mm, 15mm tall)
-            // PCB: (79,26) center → enc_z=101, enc_y=-74
-            translate([comp_x - 15, -74 - 44/2, 101 - 8/2])
+            // PCB: (79,26) center
+            translate([comp_x - 15, r2[1] - 44/2, r2[0] - 8/2])
                 cube([15, 44, 8]);
 
             // L1 — 0.25mH inductor (Ø30mm, 17mm body, lying on PCB)
-            // PCB: (15,37) center → enc_z=165, enc_y=-63
+            // PCB: (15,37) center
             // Cylinder axis along Y, D=30, body=17
-            translate([comp_x - 30/2, -63, 165])
+            translate([comp_x - 30/2, l1[1], l1[0]])
                 rotate([-90, 0, 0])
                     cylinder(d=30, h=17, center=true, $fn=32);
 
             // C2 — 4.7µF film capacitor (Ø35mm, 72mm body, lying on PCB)
-            // PCB: (68,84) center → enc_z=112, enc_y=-16
+            // PCB: (68,84) center
             // Cylinder axis along Y, D=35, body=72
-            translate([comp_x - 35/2, -16, 112])
+            translate([comp_x - 35/2, c2[1], c2[0]])
                 rotate([-90, 0, 0])
                     cylinder(d=35, h=72, center=true, $fn=32);
 
             // C1 — 2.2µF film capacitor (Ø27mm, 54mm body, lying on PCB)
-            // PCB: (18,95) center → enc_z=162, enc_y=-5
+            // PCB: (18,95) center
             // Cylinder axis along Y, D=27, body=54
-            translate([comp_x - 27/2, -5, 162])
+            translate([comp_x - 27/2, c1[1], c1[0]])
                 rotate([-90, 0, 0])
                     cylinder(d=27, h=54, center=true, $fn=32);
         }
@@ -341,10 +363,11 @@ module crossover_envelope_hp() {
 // Component placement from KiCad .pos file: references/speedster-crossover-top.pos
 // LP board = first 92mm of combined PCB (KiCad x=44–136)
 //
-// Coordinate mapping (LP, left wall):
+// Coordinate mapping (LP, left wall), via xover_comp_enc():
 //   enc_z = xover_z_start + pcb_x  (direct)
-//   enc_y = pcb_y - 100
+//   enc_y = xover_y_top - xover_pcb_height + pcb_y
 //   Components extend from PCB face toward +X (inward)
+// pcb_x = KiCad X - 44, pcb_y = -KiCad Y - 29.
 //
 // Components (4):
 //   X2  LP_INPUT     6-pos Phoenix connector  13×32mm   18mm tall
@@ -364,32 +387,36 @@ module crossover_envelope_lp() {
               xover_pcb_height,
               xover_pcb_width]);
 
+    // Component centres [enc_z, enc_y] (LP = left wall, sign -1)
+    x2 = xover_comp_enc(10, 23, -1);      // KiCad (54,-36), origin → centre
+    l2 = xover_comp_enc(62, 34, -1);      // KiCad (106,-63)
+    l3 = xover_comp_enc(63.5, 104, -1);   // KiCad (100,-108), origin → centre
+    c3 = xover_comp_enc(19, 84, -1);      // KiCad (63,-113)
+
     // Per-component envelopes clipped to cavity interior
     intersection() {
         union() {
             // X2 — LP 6-pos Phoenix connector (13×32mm, 18mm tall)
             // PCB: (10,7) middle-top origin → center (10,23)
-            // enc_z=98, enc_y=-77
-            translate([comp_x, -77 - 32/2, 98 - 13/2])
+            translate([comp_x, x2[1] - 32/2, x2[0] - 13/2])
                 cube([18, 32, 13]);
 
             // L2 — 1.5mH horizontal inductor (Ø60mm, 18mm tall)
-            // PCB: (62,34) center → enc_z=150, enc_y=-66
-            translate([comp_x, -66, 150])
+            // PCB: (62,34) center
+            translate([comp_x, l2[1], l2[0]])
                 rotate([0, 90, 0])
                     cylinder(d=60, h=18, $fn=32);
 
             // L3 — 0.35mH inductor (Ø50mm, 15mm body, lying on PCB)
             // PCB: (56,79) top-left origin → center (63.5,104)
-            // enc_z=151.5, enc_y=4
             // Cylinder axis along Z, D=50, body=15
-            translate([comp_x + 50/2, 4, 151.5])
+            translate([comp_x + 50/2, l3[1], l3[0]])
                 cylinder(d=50, h=15, center=true, $fn=32);
 
             // C3 — 4.7µF film capacitor (Ø35mm, 75mm body, lying on PCB)
-            // PCB: (19,84) center → enc_z=107, enc_y=-16
+            // PCB: (19,84) center
             // Cylinder axis along Y, D=35, body=75
-            translate([comp_x + 35/2, -16, 107])
+            translate([comp_x + 35/2, c3[1], c3[0]])
                 rotate([-90, 0, 0])
                     cylinder(d=35, h=75, center=true, $fn=32);
         }

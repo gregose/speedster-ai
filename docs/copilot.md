@@ -332,6 +332,15 @@ speedster-ai/
 
 **Verification limit:** Whole-STL comparison remains inconclusive because the original print-validated baseline meshes are non-manifold. Local CAD and coupon checks do not certify full-enclosure sealing; [verification commands](development.md#o-ring-checks-and-geometric-stl-regression) and the [physical procedure](printing.md#c5-cord-and-o-ring-test) remain separate.
 
+### Session 23: Pre-Production Fixes
+
+**Crossover component envelope positions:** `crossover_envelope_hp()` and `crossover_envelope_lp()` hard-coded every component's z position (HP: `180 − pcb_x`, LP: `88 + pcb_x`) from when `xover_z_start` was 88. When it changed to 90 (Session 18), the PCB slab, holes and bosses moved but the components did not, so every crossover component envelope sat 2mm toward the baffle (−z) of the real board. The y positions were correct.
+
+- **Fix:** component centres are now given as PCB coordinates (checked against `references/speedster-crossover-top.pos`: HP `pcb_x = X − 136`, LP `pcb_x = X − 44`, `pcb_y = −Y − 29`) and mapped with the new `xover_comp_enc()`, which calls `xover_hole_enc()`. Components therefore follow `xover_z_start` and `xover_y_top` like the holes do.
+- **Net effect:** every crossover component envelope moves +2mm in z; nothing else changes. Envelope volumes are identical and all `models/*.stl` are byte-identical (the envelopes are used only for validation exports and component-fit renders).
+- **Validation:** all 21 geometric checks and the clearance assertions still pass. Measured minimum distances (exact, `manifold3d` `min_gap`): woofer × LP crossover 0.00 → 2.00mm (the C3 capacitor was tangent to the woofer's rear plane before), tweeter × HP / LP crossover 24.75 / 19.70 → 26.74 / 21.69mm, HP crossover × port 14.08 → 14.57mm, binding posts × HP crossover 4.59 → 4.41mm. Distances not listed are unchanged.
+- **Consequence for later work:** clearances measured against component envelopes before this fix were about 2mm too pessimistic toward the baffle and 2mm too optimistic toward the back wall.
+
 ## Open Items / Future Work
 
 - Confirm C4/C5 with the final seal material
