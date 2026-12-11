@@ -219,7 +219,7 @@ Added a standalone tolerance test (`tolerance-test.scad`) to calibrate all fit-c
 **Validation results:**
 - 20/20 assertions PASS (was 13 + 1 warning)
 - 21/21 geometric checks PASS (6 containment + 15 collision)
-- Net volume: 5.68L net / 5.35L effective (after ~0.33L crossover displacement) — verified via STL export (5.86L gross cavity).
+- Net volume: ~5.64L net / ~5.31L effective (after ~0.33L crossover displacement); the measured cavity mesh is 5.821L gross after the 5mm rear-wall taper.
 
 **What stayed the same:** Baffle dimensions (180×264mm), back dimensions (118×211mm), wall thickness (10mm), taper power (2.0), driver positions, port dimensions, all driver mounting hardware, tongue-and-groove seal, pillar system, bolt pattern.
 
@@ -248,15 +248,17 @@ Added a standalone tolerance test (`tolerance-test.scad`) to calibrate all fit-c
 | Tongue | 3mm wide × 4mm tall | Self-aligning seal joint |
 | Groove | 3.6mm wide × 5mm deep | 0.3mm clearance + 1mm seal depth |
 | Interlock | 10mm dia × 2mm boss/recess | Boss on back, recess on front |
-| Crossover PCB | 92 × 126 mm, 3 holes per board | Holes: [43,5], [87,121], [5,121] |
+| Crossover PCB | 92 × 126 mm, 3 holes per board | LP holes: [43,5], [87,121], [5,121]; HP holes: [43,5], [87,121], [87,5] |
 | Crossover z_start | 90 mm | Clears woofer depth (89.5mm) with 0.5mm margin |
 | Crossover y_top | 26 mm | Inductor clears port by 3mm |
+| Cavity back taper | 5 mm (`cavity_back_taper`) | Softens the solid-to-hollow transition at the inner back wall; measured cavity loss 0.01719L |
 | Crossover face | ±49.6 mm from center | Corner-aware envelope positioning |
+| Crossover boss wall embed | 0.5 mm (`xover_boss_wall_embed`) | Boss ends at the outermost wall point in its footprint + 0.5mm; ≥ 2mm outer wall guard (`xover_boss_min_skin`) |
 | M4 heat-set insert | Ø5.6mm × 8mm deep | Woofer, pillars, terminal plate |
 | M3 heat-set insert | Ø4.5mm × 6mm deep | Tweeter, crossover bosses |
 | M4 through-hole | Ø4.5mm | Bolt clearance holes |
-| Volume (net) | 5.68 L | Verified via STL export (5.86L gross cavity) |
-| Volume (effective) | ~5.35 L | After ~0.33L crossover component displacement |
+| Volume (net) | ~5.64 L | Reconciled from the 5.66L pre-taper estimate, less measured rear-taper loss |
+| Volume (effective) | ~5.31 L | After ~0.33L crossover component displacement |
 
 ## File Structure
 
@@ -331,6 +333,34 @@ speedster-ai/
 **Confirmation fixture:** C5 reproduces the real cord joint and boss/insert stack using a rear, one derived-depth cap and guarded bolt cover. Large labels aid print readability. The 4.0mm PTFE inlet and separate finger outlets allow qualitative tests of each path, with external guard tape/sealant kept off the seals. C1–C4 are unchanged; retune C4 for final material, then confirm one C5 at the derived depth.
 
 **Verification limit:** Whole-STL comparison remains inconclusive because the original print-validated baseline meshes are non-manifold. Local CAD and coupon checks do not certify full-enclosure sealing; [verification commands](development.md#o-ring-checks-and-geometric-stl-regression) and the [physical procedure](printing.md#c5-cord-and-o-ring-test) remain separate.
+
+### Session 23: Pre-Production Fixes
+
+**Crossover component envelope positions:** `crossover_envelope_hp()` and `crossover_envelope_lp()` hard-coded every component's z position (HP: `180 − pcb_x`, LP: `88 + pcb_x`) from when `xover_z_start` was 88. When it changed to 90 (Session 18), the PCB slab, holes and bosses moved but the components did not, so every crossover component envelope sat 2mm toward the baffle (−z) of the real board. The y positions were correct.
+
+- **Fix:** component centres are now given as PCB coordinates (checked against `references/speedster-crossover-top.pos`: HP `pcb_x = X − 136`, LP `pcb_x = X − 44`, `pcb_y = −Y − 29`) and mapped with the new `xover_comp_enc()`, which calls `xover_hole_enc()`. Components therefore follow `xover_z_start` and `xover_y_top` like the holes do.
+- **Net effect:** every crossover component envelope moves +2mm in z; nothing else changes. Envelope volumes are identical and all `models/*.stl` are byte-identical (the envelopes are used only for validation exports and component-fit renders).
+- **Validation:** all 21 geometric checks and the clearance assertions still pass. Measured minimum distances (exact, `manifold3d` `min_gap`): woofer × LP crossover 0.00 → 2.00mm (the C3 capacitor was tangent to the woofer's rear plane before), tweeter × HP / LP crossover 24.75 / 19.70 → 26.74 / 21.69mm, HP crossover × port 14.08 → 14.57mm, binding posts × HP crossover 4.59 → 4.41mm. Distances not listed are unchanged.
+- **Consequence for later work:** clearances measured against component envelopes before this fix were about 2mm too pessimistic toward the baffle and 2mm too optimistic toward the back wall.
+
+**Crossover standoff front edges merged into the side wall (#19):** each boss ended at `hw = inner_wall_x_at(ez, ey)`, the wall position at the boss *centre*. The walls flare outward toward the baffle, so the rounded front rim of every standoff left a thin crescent gap (≈0.7mm at z = 95 up to ≈1.3mm at z = 177). Cosmetic only; the square back half and the 45° brace were already buried in the wall.
+
+- **Fix:** new `max_wall_x_in_boss()` (same nine samples as `min_wall_x_in_boss()`, via a shared `boss_wall_x_samples()`) and `xover_boss_wall_embed = 0.5`. `xover_bosses()` now ends each boss at `max_wall_x_in_boss() + xover_boss_wall_embed`. The PCB face plane (±49.566mm) and insert pockets stay on `min_wall_x_in_boss()` and do not move.
+- **Guards:** `assert(boss_len <= brace_avail)` so a brace can never be clamped flatter than 45°, and an outer-wall guard (`outer_wall_x_at()`, corner-aware) that keeps at least `xover_boss_min_skin = 2mm` of wall outside the embedded end at the boss's back rim and the brace's far end. Worst margin 3.44mm (boss at z = 133 / 139).
+- **Result:** new `hw` 74.53 / 68.41 / 67.25 / 58.68mm for the bosses at z = 95 / 133 / 139 / 177. The back-half STL gains 99.1mm³ of material, all inside per-boss masks (`xover_boss_embed_regions()` in `oring-diff-regions.scad`), with nothing removed or changed elsewhere. Only `models/speedster-ai-back.stl` and the component-fit renders change.
+
+**HP board: top-rear screw moved to the bottom-front hole (#20):** the boards are installed LP first, then HP, and once the LP board is in, a screwdriver can't reach the HP board's top-rear standoff screw at PCB hole (5,121) (z = 177, y = 21). The HP board now takes its third screw at hole (87,5) (z = 95, y = −95), nearest the baffle, where the body widens and access is fine. The unused standoff and insert pocket at z = 177 are removed rather than kept as a screwless rest, because the board is more likely to buzz against a standoff it isn't fastened to; leaving the board's top-rear corner unsupported is accepted. The LP board is unchanged.
+
+- **Fix:** the single `xover_holes` list became `xover_holes_lp = [[43,5],[87,121],[5,121]]` and `xover_holes_hp = [[43,5],[87,121],[87,5]]`, selected by `xover_holes_for(sign)`. `xover_pcb_face_x_abs()`, `xover_bosses()` and `xover_insert_pockets()` all go through it. The PCB face plane stays at ±49.566mm because the LP standoff at z = 177 still sets it. The new boss has the same end and brace as its z = 95 neighbour (`hw` 74.53mm, 45° brace, 3.96mm of outer wall left).
+- **Clearance:** the maintainer confirmed on the real board that the new standoff and M3 screw clear resistor R2. Its envelope near hole (87,5) covers only the resistor's lead, so the modelled geometry does not overlap and the component envelopes are unchanged in this step. A one-off check against the validation envelopes found the standoff 21.6mm from the woofer, at least 50mm from everything else except the HP crossover, where it only touches the PCB face; the components lie on the cavity side of the board, with the nearest 1.57mm from the standoff. All eight M4 bolt bores stay free of material.
+- **Result:** the back-half STL gains 3443mm³ at the new standoff and loses 687mm³ at the old one, with nothing changed outside those two regions. The masks for the baseline comparison (`xover_standoff_region()` in `oring-diff-regions.scad`) cover both. Only `models/speedster-ai-back.stl` and the component-fit renders change.
+- **Doc note:** `docs/printing.md` step 7 is written from the assembler's viewpoint (+X on the left) and stays as is; only the standoff counts and the unused HP hole were updated.
+
+**Inner back-wall taper (#21):** the back half's solid rear wall transitioned abruptly to perimeter-only walls at the cavity's inner back plane (z=195), causing a printed layer-line bulge. Added `cavity_back_taper = 5` and `cavity_back_inset_at(z)`; the inset is subtracted from both dimensions in `inner_cross_section_at()` without adding slice boundaries or changing the corner radius. The aligned body slices produce an effective 7.2mm transition, with per-side inset 0 / 0 / 4.2 / 10mm at z≈183.5 / 187.8 / 192.1 / 195.
+
+- **Volume:** `inner_cavity()` mesh decreases from 5.837803L to 5.820615L, a measured 17.187cm³ (0.01719L) reduction. Reconciled estimates are ~5.64L net / ~5.31L effective; the SCAD Simpson's-rule echo does not account for the inset.
+- **Clearances:** HP/LP crossover envelope volumes stay at 145,635 / 177,551mm³. The PCB rear edge is 5.81mm from the added taper; the bottom-rear PCB corner remains 1.046mm clear. Port ribs are 9.57mm clear at the top and 11.99mm at the sides. The LP z=177 standoff brace is 0.98mm from the taper material with no intersection. The binding-post assert now subtracts the rear inset (41.95mm available vs 20.65mm required).
+- **Validation:** all 21 geometric checks and the assertions pass. The incremental STL difference is +17,187.44mm³, with no removed volume and no change outside the taper mask. Baseline regression remains inconclusive (exit 2) due to the baseline's pre-existing non-manifold edges; back added/removed volumes are 20,893.26 / 665.87mm³, with ~0 outside the combined mask.
 
 ## Open Items / Future Work
 

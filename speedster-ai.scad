@@ -59,6 +59,8 @@ target_volume_liters = 5.5;
 wall = 10;                // PETG wall thickness (mm)
 cavity_floor_taper = 5;   // Extra wall inset at cavity floor (mm) — tapers to 0
                           // over this distance to soften solid→hollow FDM transition
+cavity_back_taper = 5;    // Extra wall inset at inner back wall (mm) — tapers to 0
+                          // toward the cavity to soften solid→hollow FDM transition
 
 // --- Baffle (front face) dimensions ---
 baffle_width = 180;       // External width at front (mm)
@@ -186,11 +188,19 @@ xover_comp_height = 40;          // Max component height, most parts (mm)
 xover_comp_height_tall = 50;     // Tallest inductor height (mm)
 xover_tall_pcb_y = 80;           // Tall inductor Y position on PCB (from top=0)
 
-// Mounting hole positions on PCB (from top-left corner as 0,0):
-//   (43,5), (87,121), (5,121) — 3 holes per board
-//   Hole (87,5) omitted: falls in back-bottom corner rounding zone
-// Hole diameter: 3.3mm (accepts M3 screws)
-xover_holes = [[43,5], [87,121], [5,121]];
+// Mounting hole positions on PCB (from top-left corner as 0,0), per board.
+// The board has four corner-ish holes: (43,5), (87,121), (5,121) and (87,5).
+//   (87,5) maps to the back-bottom corner on the LP (-X) wall, in the back
+//   corner rounding zone, so LP skips it. On HP (+X) the same hole maps to the
+//   front-bottom (z=95, y=-95), where the body is wide and a screwdriver
+//   reaches it, so HP uses it.
+//   (5,121) is used on LP only: on HP it maps to the top-rear (z=177, y=21),
+//   which cannot be reached with a screwdriver once the LP board is installed
+//   (LP goes in first), so HP has no standoff there.
+// Both boards therefore have 3 holes. Hole diameter: 3.3mm (accepts M3 screws)
+xover_holes_lp = [[43,5], [87,121], [5,121]];
+xover_holes_hp = [[43,5], [87,121], [87,5]];
+function xover_holes_for(sign) = (sign < 0) ? xover_holes_lp : xover_holes_hp;
 xover_hole_dia = 3.3;
 
 // Mounting boss parameters
@@ -198,6 +208,8 @@ xover_boss_dia = 10;             // Boss pad diameter (mm)
 xover_insert_dia = print_m3_heatset_z;  // M3 heat-set insert hole diameter
 xover_insert_depth = 6;          // Insert pocket depth (mm) — extra depth to avoid bottoming out
 xover_boss_min_depth = 6;        // Minimum boss depth for insert engagement
+xover_boss_wall_embed = 0.5;     // Boss wall-side end extends this far past the outermost wall point in its footprint (mm)
+xover_boss_min_skin = 2;         // Minimum outer wall left outside an embedded boss end (mm)
 
 // PCB placement in enclosure coordinates
 // PCB long axis (126mm) runs vertically (Y), short axis (92mm) along Z
@@ -316,6 +328,12 @@ function cavity_floor_inset_at(z) =
         wall * (1 - (z - wall) / cavity_floor_taper)
     : 0;
 
+// Extra inset near the inner back wall to soften the solid→hollow FDM transition.
+function cavity_back_inset_at(z) =
+    (cavity_back_taper > 0 && z > enclosure_depth - wall - cavity_back_taper) ?
+        wall * (1 - ((enclosure_depth - wall) - z) / cavity_back_taper)
+    : 0;
+
 // Inner cavity cross-section (inset by wall thickness)
 // Also applies roundover profile so wall thickness stays uniform
 module inner_cross_section_at(z) {
@@ -328,8 +346,9 @@ module inner_cross_section_at(z) {
     
     ri = roundover_inset_at(z);
     fi = cavity_floor_inset_at(z);
-    w = w_outer - 2 * wall - 2 * ri - 2 * fi;
-    h = h_outer - 2 * wall - 2 * ri - 2 * fi;
+    bi = cavity_back_inset_at(z);
+    w = w_outer - 2 * wall - 2 * ri - 2 * fi - 2 * bi;
+    h = h_outer - 2 * wall - 2 * ri - 2 * fi - 2 * bi;
     r = max(1, r_outer - wall);
     r_safe = min(r, max(0.1, w/2 - 0.1), max(0.1, h/2 - 0.1));
     
@@ -957,25 +976,50 @@ function inner_wall_x_at(z, y) =
             dx = sqrt(max(0, icr * icr - dy * dy)))
         (ihw - icr) + dx;
 
+// Helper: inner wall x at the nine sample points of a boss footprint centred
+// at (z, y): the centre, the 4 cardinal points of the boss cylinder (±boss_r
+// in Y and Z) and its 4 diagonal points.
+function boss_wall_x_samples(z, y) =
+    let(br = xover_boss_dia / 2)
+    [
+        inner_wall_x_at(z, y),
+        inner_wall_x_at(z + br, y),
+        inner_wall_x_at(z - br, y),
+        inner_wall_x_at(z, y + br),
+        inner_wall_x_at(z, y - br),
+        inner_wall_x_at(z + br * 0.707, y + br * 0.707),
+        inner_wall_x_at(z + br * 0.707, y - br * 0.707),
+        inner_wall_x_at(z - br * 0.707, y + br * 0.707),
+        inner_wall_x_at(z - br * 0.707, y - br * 0.707)
+    ];
+
 // Helper: minimum inner wall x within the boss cylinder envelope at (z, y).
-// Samples the 4 cardinal points of the boss cylinder (±boss_r in Y and Z)
-// plus the center, returning the minimum. This ensures the boss cylinder
-// doesn't protrude past the wall at any point along its perimeter.
-function min_wall_x_in_boss(z, y) =
+// Used for the PCB face plane and the insert pockets, so the boss cylinder
+// never protrudes past the wall at any point along its perimeter.
+function min_wall_x_in_boss(z, y) = min(boss_wall_x_samples(z, y));
+
+// Helper: maximum inner wall x within the boss cylinder envelope at (z, y).
+// Used for the boss's wall-side end so it reaches the outermost wall point
+// in its footprint (the wall flares outward toward the front).
+function max_wall_x_in_boss(z, y) = max(boss_wall_x_samples(z, y));
+
+// Helper: actual OUTER wall x-position at (z, y), accounting for corner
+// rounding. Valid in the straight-sided body (no front roundover or back
+// edge chamfer applied), which covers every crossover boss.
+function outer_wall_x_at(z, y) =
     let(
-        br = xover_boss_dia / 2,
-        samples = [
-            inner_wall_x_at(z, y),
-            inner_wall_x_at(z + br, y),
-            inner_wall_x_at(z - br, y),
-            inner_wall_x_at(z, y + br),
-            inner_wall_x_at(z, y - br),
-            inner_wall_x_at(z + br * 0.707, y + br * 0.707),
-            inner_wall_x_at(z + br * 0.707, y - br * 0.707),
-            inner_wall_x_at(z - br * 0.707, y + br * 0.707),
-            inner_wall_x_at(z - br * 0.707, y - br * 0.707)
-        ]
-    ) min(samples);
+        t = z / enclosure_depth,
+        tc = pow(t, taper_power),
+        ohw = inner_half_w_at(z) + wall,
+        ohh = inner_half_h_at(z) + wall,
+        ocr = baffle_corner_r * (1 - tc) + back_corner_r * tc,
+        abs_y = abs(y),
+        corner_y = ohh - ocr
+    ) (abs_y <= corner_y) ? ohw
+      : (abs_y >= ohh) ? ohw - ocr
+      : let(dy = abs_y - corner_y,
+            dx = sqrt(max(0, ocr * ocr - dy * dy)))
+        (ohw - ocr) + dx;
 
 // Convert PCB hole coordinates to enclosure coordinates.
 // sign: -1 for left wall, +1 for right wall
@@ -1001,22 +1045,17 @@ function xover_hole_enc(hole, sign) =
     [xover_z_start + pcb_x, xover_y_top - pcb_y];
 
 // Find the PCB face x-position magnitude.
-// Uses the narrowest envelope-aware wall x across all hole positions
-// for BOTH orientations, minus minimum boss depth.
+// Uses the narrowest envelope-aware wall x across every mounting hole of
+// BOTH boards (each board's own hole list), minus minimum boss depth. The
+// binding hole is LP's (87,121) at z=177, y=21; both boards share this one
+// flat face plane.
 // Returns a POSITIVE value; actual face_x is ±this value.
 function xover_pcb_face_x_abs() =
     let(
-        // Compute minimum wall x within boss envelope at each hole
-        left_wxs = [for (h = xover_holes)
-            let(ez = xover_z_start + h[0],
-                ey = xover_y_top - (xover_pcb_height - h[1]))
-            min_wall_x_in_boss(ez, ey)],
-        right_wxs = [for (h = xover_holes)
-            let(ez = xover_z_start + (xover_pcb_width - h[0]),
-                ey = xover_y_top - (xover_pcb_height - h[1]))
-            min_wall_x_in_boss(ez, ey)],
-        min_wx = min([each left_wxs, each right_wxs])
-    ) min_wx - xover_boss_min_depth;
+        wxs = [for (sign = [-1, 1]) for (h = xover_holes_for(sign))
+            let(enc = xover_hole_enc(h, sign))
+            min_wall_x_in_boss(enc[0], enc[1])]
+    ) min(wxs) - xover_boss_min_depth;
 
 // Crossover mounting bosses for ONE side wall.
 // Each boss is a cylinder extending from the curved inner wall surface
@@ -1032,19 +1071,19 @@ function xover_pcb_face_x_abs() =
 module xover_bosses(sign) {
     face_abs = xover_pcb_face_x_abs();
     
-    for (h = xover_holes) {
+    for (h = xover_holes_for(sign)) {
         enc = xover_hole_enc(h, sign);
         ez = enc[0];  // enclosure z
         ey = enc[1];  // enclosure y
-        // Use center wall position for boss wall-side placement so the
-        // boss fully connects to the wall surface, even in corner zones
-        // where the wall curves inward. The boss may protrude slightly
-        // into the shell at perimeter points — this merges with the wall
-        // via the union. face_abs is still based on min_wall_x to ensure
-        // minimum boss depth for insert engagement.
-        hw = inner_wall_x_at(ez, ey);
+        // The wall flares outward toward the front, so the wall is further
+        // out at the boss's rounded front rim than at its centre. End the
+        // boss at the outermost wall point in its footprint plus a small
+        // embed; the excess is buried in the 10mm wall and merged by the
+        // union. face_abs is still based on min_wall_x so the PCB face plane
+        // and minimum boss depth for insert engagement do not move.
+        hw = max_wall_x_in_boss(ez, ey) + xover_boss_wall_embed;
         
-        // Boss spans from actual wall inner surface to PCB face
+        // Boss spans from the wall (embedded) to PCB face
         boss_len = hw - face_abs;
         
         if (boss_len > 1) {  // skip if boss doesn't fit
@@ -1052,7 +1091,23 @@ module xover_bosses(sign) {
             // (ez + boss_dia/2) so the full cylinder is supported at 45°
             boss_r = xover_boss_dia / 2;
             brace_avail = (enclosure_depth - wall) - (ez + boss_r) - 0.5;
+            // A clamped brace would be flatter than 45° (worse overhang)
+            assert(boss_len <= brace_avail,
+                str("FAIL: crossover boss at z=", ez, ", y=", ey,
+                    " (boss_len=", boss_len, ") would clamp its 45° brace (",
+                    "available ", brace_avail, "mm)"));
             brace_h = min(boss_len, brace_avail);
+            
+            // Keep at least xover_boss_min_skin of wall outside the
+            // embedded end, at the boss's back rim and the brace's far end,
+            // across the boss's y extent.
+            for (zc = [ez + boss_r, ez + boss_r + brace_h])
+                for (yc = [ey - boss_r, ey, ey + boss_r])
+                    assert(outer_wall_x_at(zc, yc) - hw >= xover_boss_min_skin,
+                        str("FAIL: crossover boss at z=", ez, ", y=", ey,
+                            " leaves only ", outer_wall_x_at(zc, yc) - hw,
+                            "mm of wall outside its end at z=", zc, ", y=", yc,
+                            " (need ", xover_boss_min_skin, "mm)"));
             
             // Clamp D-flat position to not exceed back inner wall
             flat_z = min(ez + boss_r, enclosure_depth - wall - 0.01);
@@ -1103,7 +1158,7 @@ module xover_bosses(sign) {
 module xover_insert_pockets(sign) {
     face_abs = xover_pcb_face_x_abs();
     
-    for (h = xover_holes) {
+    for (h = xover_holes_for(sign)) {
         enc = xover_hole_enc(h, sign);
         ez = enc[0];
         ey = enc[1];
@@ -1570,7 +1625,7 @@ _bp_pcb_y = xover_y_top - (bp_y_offset);
 echo(str("  BP at y=", bp_y_offset, " maps to: PCB y=", _bp_pcb_y, " (normal comp height zone)"));
 _xover_inductor_y = xover_y_top - xover_tall_pcb_y;
 echo(str("  Tall inductor at:     enc y=", _xover_inductor_y, " (BP zone: y=-60 to -30)"));
-echo(str("  Boss lengths:         ", xover_boss_min_depth, "mm min (at narrowest) to ~20mm"));
+echo(str("  Boss lengths:         ", xover_boss_min_depth, "mm min (at narrowest) to ~25mm"));
 echo("");
 
 

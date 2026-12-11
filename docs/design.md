@@ -29,6 +29,16 @@ Extra wall inset near the cavity floor (`cavity_floor_taper = 5`) that gradually
 
 **Solution:** `cavity_floor_inset_at(z)` adds a linear extra inset to `inner_cross_section_at()`, spreading the solid→hollow transition across ~25 layers (at 0.2mm). Volume impact is ~0.02L (0.3%) — negligible.
 
+## Inner Cavity Back-Wall Taper
+
+The back half prints back-face-down. Its rear wall is solid from z=205mm to the cavity's inner back wall at z=195mm; without a transition, printing changes abruptly from solid to perimeter-only walls. `cavity_back_taper = 5` and `cavity_back_inset_at(z)` add up to 10mm of inset per side at z=195mm, tapering to zero toward the cavity. The inset narrows both dimensions of `inner_cross_section_at()` while leaving the corner radius unchanged; its existing safe-radius clamp keeps rounded corners valid.
+
+The cavity and outer-shell slice boundaries stay aligned. With the existing body slices, the inset is 0 / 0 / 4.2 / 10mm per side at z≈183.5 / 187.8 / 192.1 / 195mm. The hull interpolation makes the effective transition about 7.2mm long: 2:1 slope for the first 2.9mm, then approximately 45°. This surface faces upward in the back-half print orientation and adds no overhang.
+
+Measured `inner_cavity()` mesh volume falls from 5.837803L to 5.820615L, a loss of 17.187cm³ (0.0172L). Using the reconciled pre-taper estimate of 5.66L net and 5.33L effective, the updated estimates are about 5.64L net and 5.31L effective. The Simpson's-rule echo does not include cavity insets.
+
+Measured clearances with the corrected crossover envelopes: the crossover PCB rear edge is 5.81mm from the added taper material; the bottom-rear PCB corner's cavity-wall clearance remains 1.046mm. HP/LP envelope volumes remain 145,635 / 177,551mm³. Port-rib clearance is 9.57mm at the upper ribs and 11.99mm at the side ribs. The nearest LP z=177 standoff-brace clearance to the taper material is 0.98mm, with no intersection. The binding-post width check has 41.95mm available versus 20.65mm required.
+
 ## Port System
 
 **Port dimensions:** 34.925mm diameter × 114.3mm long (Carmody spec: 1.375" × 4.5"), tuned to ~55 Hz.
@@ -98,7 +108,8 @@ For each of the 8 bolt positions, the taper cross-section is analyzed to find th
 HP and LP crossover boards mount on opposite side walls via M3 heat-set inserts in printed bosses. Each boss has:
 - **45° triangular brace** starting at the bottom of the boss for overhang-free FDM printing
 - **D-shaped cross-section** — hull of cylinder + slab eliminates crescent gaps between round boss and flat brace
-- **Corner-aware positioning** — `inner_wall_x_at(z,y)` accounts for internal corner rounding to prevent bosses protruding through curved walls
+- **Corner-aware positioning** — `inner_wall_x_at(z,y)` accounts for internal corner rounding. The PCB face plane and the insert pockets use the *innermost* wall point in the boss footprint (`min_wall_x_in_boss()`), so no boss protrudes past the wall and every boss keeps its minimum depth. The wall-side end uses the *outermost* wall point in the footprint (`max_wall_x_in_boss()`) plus `xover_boss_wall_embed` (0.5mm). The side walls flare outward toward the baffle, so a boss ended at the wall position of its centre left a thin crescent gap at its rounded front rim; the extra length is buried in the 10mm wall and merged by the union. Asserts keep every brace unclamped (45°) and leave at least `xover_boss_min_skin` (2mm) of wall outside the embedded end.
+- **Per-board hole sets** — each board has 3 standoffs, but not the same three. `xover_holes_lp = [[43,5],[87,121],[5,121]]` and `xover_holes_hp = [[43,5],[87,121],[87,5]]` (PCB coordinates, mapped to the wall by `xover_hole_enc()`; `xover_holes_for(sign)` selects the set). The HP board's top-rear hole (5,121, a standoff at z=177, y=21) is not used. The boards are installed LP first, then HP, and once the LP board is in, that screw can't be reached with a screwdriver. Its screw moved to the bottom-front hole (87,5) at z=95, y=−95, where the body widens toward the baffle and access is fine, and the unused standoff was removed (a screwless rest would let the board buzz). Leaving the board's top-rear corner unsupported is accepted. The new standoff is the same size as the others, with a 45° brace and a boss end of 74.53mm. It meets the HP board only at the PCB face; every modeled component lies on the cavity side of the board. The PCB face plane (±49.566mm) is still set by the LP standoff at z=177, so the board position does not change.
 
 PCB z range: 90–182mm. Clears the woofer motor depth (89.5mm) with 0.5mm margin.
 

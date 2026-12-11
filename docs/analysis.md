@@ -29,20 +29,23 @@ The model recognizes this tested setting rather than widening general squeeze/fi
 
 **Carmody spec:** 5.5 liters (0.19 ft³)
 
-**SpeedsterAI:** 5.68 liters net / ~5.35 liters effective
+**SpeedsterAI:** ~5.64 liters net / ~5.31 liters effective
 
 The volume is computed via Simpson's rule on the inner cavity cross-sections. The taper formula interpolates between inner baffle dimensions (160×244mm) and inner back dimensions (98×191mm) using a power-2.0 curve. The roundover inset (20mm) is applied to both outer and inner cross-sections, maintaining uniform wall thickness.
 
-Note: The SCAD Simpson's rule uses 3 sample points (front, mid, back) which overestimates the front zone volume by not accounting for the roundover inset in the first 33mm. The verified volume below was measured from the exported `inner_cavity()` STL in Bambu Studio.
+Note: The SCAD Simpson's rule uses 3 sample points (front, mid, back) which overestimates the front zone volume by not accounting for the roundover inset in the first 33mm. Gross cavity volumes below are measured from the exported `inner_cavity()` STL mesh.
 
 Breakdown:
-- Gross cavity volume: **5.86 L** (verified via STL export; SCAD 3-point estimate reports 5.94L)
+- Gross cavity volume: **5.821 L** after the back-wall taper (measured `inner_cavity()` mesh volume; 5.838 L before the taper; SCAD 3-point estimate reports 5.942L)
 - Cavity floor taper displacement: ~-0.02 L (5mm extra wall inset at cavity floor)
+- Cavity back-wall taper displacement: **-0.01719 L** (measured from before/after cavity meshes)
 - Port tube + entry bell displacement: -0.16 L (tube: 39.925mm OD × 114.3mm, bell: truncated cone 70→40mm OD × 15mm)
 - Pillar displacement: -0.02 L (estimated, 8 front + 8 back pillars)
-- **Net air volume: ~5.66 L** (port, pillars, and cavity taper subtracted)
+- **Net air volume: ~5.64 L** (the prior detailed estimate was 5.66 L; subtracting the measured rear taper loss gives 5.64 L)
 - Internal crossover displacement: -0.33 L (10 components across 2 PCBs + PCB boards + mounting bosses)
-- **Effective air volume: ~5.33 L** (3.1% below 5.5L target — within acoustic tolerance)
+- **Effective air volume: ~5.31 L** (3.5% below 5.5L target — within acoustic tolerance)
+
+The port, pillar and floor-taper displacement figures are rounded estimates; the updated net/effective figures reconcile the former 5.68/5.35 header with the 5.66/5.33 breakdown, then subtract the measured 0.01719L back-wall loss. The mesh gross volume is measured independently.
 
 The crossover volume displacement (0.33L) is a consequence of mounting the crossover internally on PCBs rather than externally as in Carmody's original MDF design. This shifts port tuning up ~1Hz — negligible in practice, especially considering poly-fill damping material will further modify the effective volume.
 
@@ -147,6 +150,23 @@ Crossover PCBs mount vertically on the left and right inner side walls via cylin
 1. **D-shaped cross-section:** The cylinder is hulled with a thin slab at z = ez + boss_r, creating a flat bottom that mates flush with the triangular brace surface. This eliminates the crescent-shaped gaps that would otherwise exist between a round cylinder and a flat support.
 
 2. **45° triangular brace:** A wedge extending from the bottom of the boss toward the back wall (+Z). Full height (= boss_len) at the wall end, tapering to zero at the PCB face end. The brace starts at the very bottom of the boss (z = ez + boss_r, not the center), so every layer of the boss prints on ≤45° supported material.
+
+3. **Merging with the flared wall:** The side walls flare outward toward the baffle (`inner_half_w_at(z) = 80 − 31·(z/205)²`), so the wall is further out at a boss's rounded front rim than at its centre. The wall-side end sits at the outermost wall point in the boss footprint plus a 0.5mm embed (`xover_boss_wall_embed`), burying the extra length in the 10mm wall:
+
+   | Boss centre z | Wall x at centre (old end) | New end `hw` | Added length | Outer wall left outside the end (min over rim and brace far end) |
+   |---|---|---|---|---|
+   | 95 (LP top, HP top and bottom) | 73.34 | 74.53 | 1.18mm | 3.96mm |
+   | 133 (LP bottom) | 66.95 | 68.41 | 1.46mm | 3.44mm |
+   | 139 (HP bottom) | 65.75 | 67.25 | 1.51mm | 3.44mm |
+   | 177 (LP top) | 56.89 | 58.68 | 1.79mm | 4.38mm |
+
+   The model asserts that at least 2mm of outer wall remains and that no brace is clamped (`boss_len ≤ brace_avail`, tightest at z = 177: 9.11 vs 12.5mm). The PCB face plane (±49.566mm) and insert pockets are unchanged. Measured on the exported back-half mesh against the previous export, the change adds 99.1mm³ (about 100mm³ predicted), all inside the six boss rim regions and nothing is removed.
+
+4. **Per-board hole sets:** the two boards no longer use the same three holes. LP keeps `[43,5], [87,121], [5,121]`; HP uses `[43,5], [87,121], [87,5]`. The HP board's top-rear screw (hole (5,121), z = 177, y = 21) can't be reached with a screwdriver once the LP board is installed, so it moved to its bottom-front hole (87,5) at z = 95, y = −95, and the unused standoff and insert pocket there were removed. This leaves the HP boss ends at z = 95 (top and bottom, `hw` 74.53mm) and z = 139 (bottom); the LP boss at z = 177 is unchanged. Only that LP standoff sets the PCB face plane (±49.566mm), so the board does not move.
+
+   One-off checks on the exported back half and the component envelopes: the new standoff (3443mm³) is 21.6mm from the woofer envelope and at least 50mm from the LP crossover, tweeter, port tube and binding-post envelopes (the search limit). Against the HP crossover envelope it only touches the PCB face; the envelope's component-side volume (x < 48mm) is 1.57mm clear of the standoff, so nothing but the board lies between them. The only modeled component near hole (87,5) is the lead of resistor R2, and a check on the real board confirmed that the standoff and M3 screw clear it. The M4 bolt bores are free of material (0.000mm³ inside every bore, undersized by 0.1mm, for the back half before and after the move). The measured change is +3443mm³ at the new standoff and −687mm³ at the old one, with nothing else changed.
+
+5. **Inner back-wall taper (#21):** `cavity_back_taper = 5` reduces `inner_cavity()` mesh volume from 5.837803L to 5.820615L (−17.187cm³). Exact `manifold3d` minimum clearance from the crossover envelopes to the cavity wall stays at 1.0458mm before and after; this is the bottom-rear PCB corner, unchanged because the taper begins behind the board. The PCB rear edge is 5.811mm from the added taper material. HP/LP envelope volumes are unchanged at 145,635 / 177,551mm³. The upper port ribs are 9.574mm from the taper band; the side ribs are 11.988mm away. The LP z=177 standoff brace is 0.978mm from the taper material, with no intersection. The binding-post width check now accounts for the inset and has 41.95mm available versus 20.65mm required.
 
 These features ensure the bosses print cleanly without slicer-generated support material.
 
@@ -400,4 +420,4 @@ This ensures every tolerance-sensitive dimension is validated on the actual prin
 
 ## 10. Summary
 
-The SpeedsterAI enclosure faithfully reproduces Carmody's acoustic design (~5.35L effective volume accounting for internal crossover displacement, identical port tuning, same drivers and crossover) while adding structural improvements (roundover, curved back, pillars, port flares) that should improve measured performance. All mechanical interfaces (driver mounting, bolt pattern, binding posts, split joint, crossover PCB mounting) have been verified for dimensional clearance through a comprehensive validation pipeline (20 analytical assertions + 21 geometric collision/containment checks). The front edge roundover profile and port exit chamfer are designed for FDM printability with max 45° overhang. The design fits within the Bambu Lab H2D print envelope (350×320×325mm) and is printable in PETG with minimal support material.
+The SpeedsterAI enclosure faithfully reproduces Carmody's acoustic design (~5.31L effective volume accounting for internal crossover displacement, identical port tuning, same drivers and crossover) while adding structural improvements (roundover, curved back, pillars, port flares and a tapered inner back wall) that should improve measured performance. All mechanical interfaces (driver mounting, bolt pattern, binding posts, split joint, crossover PCB mounting) have been verified for dimensional clearance through a comprehensive validation pipeline (22 analytical assertions + 21 geometric collision/containment checks). The front edge roundover profile and port exit chamfer are designed for FDM printability with max 45° overhang. The design fits within the Bambu Lab H2D print envelope (350×320×325mm) and is printable in PETG with minimal support material.
