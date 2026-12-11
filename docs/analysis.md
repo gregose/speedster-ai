@@ -148,6 +148,17 @@ Crossover PCBs mount vertically on the left and right inner side walls via cylin
 
 2. **45° triangular brace:** A wedge extending from the bottom of the boss toward the back wall (+Z). Full height (= boss_len) at the wall end, tapering to zero at the PCB face end. The brace starts at the very bottom of the boss (z = ez + boss_r, not the center), so every layer of the boss prints on ≤45° supported material.
 
+3. **Merging with the flared wall:** The side walls flare outward toward the baffle (`inner_half_w_at(z) = 80 − 31·(z/205)²`), so the wall is further out at a boss's rounded front rim than at its centre. The wall-side end sits at the outermost wall point in the boss footprint plus a 0.5mm embed (`xover_boss_wall_embed`), burying the extra length in the 10mm wall:
+
+   | Boss centre z | Wall x at centre (old end) | New end `hw` | Added length | Outer wall left outside the end (min over rim and brace far end) |
+   |---|---|---|---|---|
+   | 95 (LP + HP) | 73.34 | 74.53 | 1.18mm | 3.96mm |
+   | 133 (LP) | 66.95 | 68.41 | 1.46mm | 3.44mm |
+   | 139 (HP) | 65.75 | 67.25 | 1.51mm | 3.44mm |
+   | 177 (LP + HP) | 56.89 | 58.68 | 1.79mm | 4.38mm |
+
+   The model asserts that at least 2mm of outer wall remains and that no brace is clamped (`boss_len ≤ brace_avail`, tightest at z = 177: 9.11 vs 12.5mm). The PCB face plane (±49.566mm) and insert pockets are unchanged. Measured on the exported back-half mesh against the previous export, the change adds 99.1mm³ (about 100mm³ predicted), all inside the six boss rim regions and nothing is removed.
+
 These features ensure the bosses print cleanly without slicer-generated support material.
 
 ### 2.6 Interlock Boss/Recess Configuration

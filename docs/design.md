@@ -98,7 +98,7 @@ For each of the 8 bolt positions, the taper cross-section is analyzed to find th
 HP and LP crossover boards mount on opposite side walls via M3 heat-set inserts in printed bosses. Each boss has:
 - **45° triangular brace** starting at the bottom of the boss for overhang-free FDM printing
 - **D-shaped cross-section** — hull of cylinder + slab eliminates crescent gaps between round boss and flat brace
-- **Corner-aware positioning** — `inner_wall_x_at(z,y)` accounts for internal corner rounding to prevent bosses protruding through curved walls
+- **Corner-aware positioning** — `inner_wall_x_at(z,y)` accounts for internal corner rounding. The PCB face plane and the insert pockets use the *innermost* wall point in the boss footprint (`min_wall_x_in_boss()`), so no boss protrudes past the wall and every boss keeps its minimum depth. The wall-side end uses the *outermost* wall point in the footprint (`max_wall_x_in_boss()`) plus `xover_boss_wall_embed` (0.5mm). The side walls flare outward toward the baffle, so a boss ended at the wall position of its centre left a thin crescent gap at its rounded front rim; the extra length is buried in the 10mm wall and merged by the union. Asserts keep every brace unclamped (45°) and leave at least `xover_boss_min_skin` (2mm) of wall outside the embedded end.
 
 PCB z range: 90–182mm. Clears the woofer motor depth (89.5mm) with 0.5mm margin.
 

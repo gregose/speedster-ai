@@ -252,6 +252,7 @@ Added a standalone tolerance test (`tolerance-test.scad`) to calibrate all fit-c
 | Crossover z_start | 90 mm | Clears woofer depth (89.5mm) with 0.5mm margin |
 | Crossover y_top | 26 mm | Inductor clears port by 3mm |
 | Crossover face | ±49.6 mm from center | Corner-aware envelope positioning |
+| Crossover boss wall embed | 0.5 mm (`xover_boss_wall_embed`) | Boss ends at the outermost wall point in its footprint + 0.5mm; ≥ 2mm outer wall guard (`xover_boss_min_skin`) |
 | M4 heat-set insert | Ø5.6mm × 8mm deep | Woofer, pillars, terminal plate |
 | M3 heat-set insert | Ø4.5mm × 6mm deep | Tweeter, crossover bosses |
 | M4 through-hole | Ø4.5mm | Bolt clearance holes |
@@ -340,6 +341,12 @@ speedster-ai/
 - **Net effect:** every crossover component envelope moves +2mm in z; nothing else changes. Envelope volumes are identical and all `models/*.stl` are byte-identical (the envelopes are used only for validation exports and component-fit renders).
 - **Validation:** all 21 geometric checks and the clearance assertions still pass. Measured minimum distances (exact, `manifold3d` `min_gap`): woofer × LP crossover 0.00 → 2.00mm (the C3 capacitor was tangent to the woofer's rear plane before), tweeter × HP / LP crossover 24.75 / 19.70 → 26.74 / 21.69mm, HP crossover × port 14.08 → 14.57mm, binding posts × HP crossover 4.59 → 4.41mm. Distances not listed are unchanged.
 - **Consequence for later work:** clearances measured against component envelopes before this fix were about 2mm too pessimistic toward the baffle and 2mm too optimistic toward the back wall.
+
+**Crossover standoff front edges merged into the side wall (#19):** each boss ended at `hw = inner_wall_x_at(ez, ey)`, the wall position at the boss *centre*. The walls flare outward toward the baffle, so the rounded front rim of every standoff left a thin crescent gap (≈0.7mm at z = 95 up to ≈1.3mm at z = 177). Cosmetic only; the square back half and the 45° brace were already buried in the wall.
+
+- **Fix:** new `max_wall_x_in_boss()` (same nine samples as `min_wall_x_in_boss()`, via a shared `boss_wall_x_samples()`) and `xover_boss_wall_embed = 0.5`. `xover_bosses()` now ends each boss at `max_wall_x_in_boss() + xover_boss_wall_embed`. The PCB face plane (±49.566mm) and insert pockets stay on `min_wall_x_in_boss()` and do not move.
+- **Guards:** `assert(boss_len <= brace_avail)` so a brace can never be clamped flatter than 45°, and an outer-wall guard (`outer_wall_x_at()`, corner-aware) that keeps at least `xover_boss_min_skin = 2mm` of wall outside the embedded end at the boss's back rim and the brace's far end. Worst margin 3.44mm (boss at z = 133 / 139).
+- **Result:** new `hw` 74.53 / 68.41 / 67.25 / 58.68mm for the bosses at z = 95 / 133 / 139 / 177. The back-half STL gains 99.1mm³ of material, all inside per-boss masks (`xover_boss_embed_regions()` in `oring-diff-regions.scad`), with nothing removed or changed elsewhere. Only `models/speedster-ai-back.stl` and the component-fit renders change.
 
 ## Open Items / Future Work
 
