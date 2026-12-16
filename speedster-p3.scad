@@ -1,0 +1,204 @@
+// P3 enclosure candidate: in review, not approved for production.
+// B0 (speedster-ai.scad) remains the default model and is not changed here.
+// P3 uses 16 mm walls on a 231 mm deep cabinet, a local woofer relief that
+// keeps a 1.5 mm web to the tweeter recess, and trimmed rear bolt exits.
+// See docs/p3.md for the rationale and open items.
+//
+// Export (OpenSCAD 2026.02.04, use the CGAL backend for exact output):
+//   openscad --backend=CGAL --export-format asciistl -D 'p3_part="front"' -o p3-front.stl speedster-p3.scad
+//   openscad --backend=CGAL --export-format asciistl -D 'p3_part="back"'  -o p3-back.stl  speedster-p3.scad
+
+// UNRESOLVED: P3 uses 8 mm blind tweeter insert pockets, measured from the
+// faceplate seat. B0's print-validated pockets are 6 mm deep and pass
+// through its 10 mm baffle. The 8 mm depth has not been fit-tested; it does
+// not change B0 and is not approved for production.
+print_tweeter_pocket_depth = 8;
+include <speedster-ai.scad>
+render_mode = -1;
+p3_part = "assembled"; // assembled, front, back, cavity, port, coupon
+
+// Cabinet dimensions. port_length is the tube inside the 16 mm rear panel:
+// 120.9 + 16 = 136.9 mm physical, with the port entry at split_z = 94.1.
+wall = 16;
+baffle_width = 192;
+baffle_height = 276;
+back_width = 130;
+back_height = 223;
+baffle_corner_r = 21;
+back_corner_r = 23;
+enclosure_depth = 231;
+port_length = 120.9;
+bolt_inset = 18;
+tongue_inset = 8;
+
+tweeter_insert_depth = print_tweeter_pocket_depth;
+// The deeper split would cut two sideways crossover screw pockets. Move both
+// boards together only far enough to keep their front edges and bosses in
+// the rear half.
+xover_z_start = max(90, split_z + 1);
+// The front and rear pillar cylinders share one radius. Tessellate their
+// continuous exterior once: a butt joint left sheets at the split, and a
+// small overlap still produced collinear triangles on the straight sides.
+module insert_pillars() {
+    shoulder = split_z + back_pillar_depth;
+    bolt_positions() rotate_extrude()
+        polygon([[0, wall], [pillar_dia/2, wall], [pillar_dia/2, shoulder],
+                 [0, shoulder+back_pillar_taper_h]]);
+}
+module back_pillars() {} // Already in the continuous profile above.
+
+// A plain taper landing would need a much longer joint screw. Keep the
+// documented M4x60 with 6 mm in the front insert after the O-ring recess.
+p3_joint_screw = 60;
+p3_joint_engagement = 6;
+p3_landing = split_z + p3_joint_screw - print_bolt_oring_depth - p3_joint_engagement;
+assert(p3_landing <= min_landing_z(), "Insufficient exterior material for bolt heads");
+assert(insert_depth - print_bolt_oring_depth > p3_joint_engagement);
+assert(tweeter_insert_depth >= 6.2, "Pocket must accept the 6 mm insert below flush");
+assert(wall - tweeter_recess_depth - tweeter_insert_depth >= 2,
+       "Insufficient floor behind the blind tweeter pockets");
+
+// ===================== Woofer relief =====================
+// The driver seat, the 96.5 mm bore and the M4 insert pockets match B0.
+// Behind the bore, a 45° flare widens to woofer_relief_r (B0's opening at its
+// inner face) and then runs straight to the cavity. The woofer bore and the
+// tweeter recess are only 1.5 mm apart at the baffle face, so a flare that
+// started at z = 3 (above the 4 mm recess floor) thinned that web to about
+// 0.4 mm. Next to the tweeter, the flare start is delayed to relief_delay_z
+// and blends back to z = 3 with a cosine. The flare opens upward in the
+// baffle-down print pose, so the change adds no overhang.
+woofer_relief_r = woofer_bore_r + 7; // 55.25
+assert(woofer_relief_r < 60 - baffle_rib_base_width/2, "Relief would undercut the ring");
+relief_delay_z = 5.0;   // flare start next to the tweeter (mm from the face)
+relief_plateau = 12;    // half-angle of the full delay about the top (deg)
+relief_blend = 30;      // half-angle where the delay has blended out (deg)
+function relief_start_z(a) =
+    let(d = abs(((a - 90 + 540) % 360) - 180))
+    d <= relief_plateau ? relief_delay_z :
+    d >= relief_blend ? woofer_chamfer_start :
+    woofer_chamfer_start + (relief_delay_z - woofer_chamfer_start) *
+        (0.5 + 0.5 * cos(180 * (d - relief_plateau) / (relief_blend - relief_plateau)));
+module woofer_relief() {
+    n = $fn;
+    rb = woofer_bore_r; rr = woofer_relief_r;
+    pts = [for (i = [0:n-1]) let(a = 360*i/n, zs = relief_start_z(a), c = cos(a), s = sin(a))
+              each [[rb*c, rb*s, -1], [rb*c, rb*s, zs],
+                    [rr*c, rr*s, zs + (rr - rb)], [rr*c, rr*s, wall + 1]]];
+    side = [for (i = [0:n-1], k = [0:2]) let(j = (i + 1) % n)
+               [4*i + k, 4*i + k + 1, 4*j + k + 1, 4*j + k]];
+    polyhedron(points = pts,
+        faces = concat(side,
+            [[for (i = [0:n-1]) 4*i]],            // bottom cap (CW seen from below)
+            [[for (i = [n-1:-1:0]) 4*i + 3]]));    // top cap (CW seen from above)
+}
+module woofer_cutout() {
+    translate([0, woofer_y_offset, 0]) {
+        woofer_relief();
+        for (i = [0 : woofer_screw_count - 1]) {
+            angle = i * (360 / woofer_screw_count) + 45;
+            translate([cos(angle) * woofer_screw_circle_dia/2,
+                       sin(angle) * woofer_screw_circle_dia/2, -0.1])
+                cylinder(d = woofer_insert_dia, h = woofer_insert_depth + 0.1);
+        }
+    }
+}
+
+// ===================== Rear bolt exits =====================
+// The rear taper grazes each 8 mm bolt counterbore, which left sub-line
+// feather edges where the bores break out of the outer surface. At all eight
+// exits, wall outward of the bore that would be thinner than exit_min_wall
+// is trimmed, with a 45° closure toward the front, so the exit stays a
+// gradual slot and no new roof exceeds 45° in the back-down print pose.
+// The counterbores, landings, seals and outer silhouette are unchanged.
+exit_min_wall = 1.0;   // two 0.45 mm lines plus margin
+// Bolt sites at the split plane: [x, y, outward angle]
+function exit_sites() =
+    let(t = split_z / enclosure_depth, tc = pow(t, taper_power),
+        w = baffle_width * (1 - tc) + back_width * tc,
+        h = baffle_height * (1 - tc) + back_height * tc,
+        bx = w/2 - bolt_inset, ty = h/2 - bolt_inset, cy = ty - 15)
+    [[0, ty, 90], [0, -ty, -90], [bx, 0, 0], [-bx, 0, 180],
+     [bx, cy, 0], [-bx, cy, 180], [bx, -cy, 0], [-bx, -cy, 180]];
+// Exact outer rounded-rectangle extents (cross_section_at, incl. back chamfer)
+function exit_dims(z) =
+    let(t = z / enclosure_depth, tc = pow(t, taper_power), ri = back_inset_at(z),
+        w = baffle_width * (1 - tc) + back_width * tc - 2*ri,
+        h = baffle_height * (1 - tc) + back_height * tc - 2*ri,
+        r = min(baffle_corner_r * (1 - tc) + back_corner_r * tc, w/2 - 0.1, h/2 - 0.1))
+    [w/2, h/2, r];
+// Extent of the outline along +x at height y (half-width hw, half-height hh)
+function exit_ext(hw, hh, r, y) =
+    abs(y) <= hh - r ? hw : (hw - r) + sqrt(max(0, r*r - pow(abs(y) - (hh - r), 2)));
+// Distance from the bolt axis to the outer surface along the outward direction,
+// at tangential offset v (local +v = outward rotated +90°)
+function exit_D(s, v, z) =
+    let(d = exit_dims(z), a = s[2], o = [cos(a), sin(a)], p = [-sin(a), cos(a)],
+        q = [s[0] + v*p[0], s[1] + v*p[1]])
+    abs(o[0]) > 0.5 ? exit_ext(d[0], d[1], d[2], q[1]) - abs(s[0])
+                    : exit_ext(d[1], d[0], d[2], q[0]) - abs(s[1]);
+// Wall left outward of the bore at column v
+function exit_rem(s, v, z) = exit_D(s, v, z) - sqrt(max(0, 16 - v*v));
+exit_zs = [for (z = [150 : 0.25 : enclosure_depth + 1]) z];
+exit_vs = [for (v = [0 : 0.02 : 3.999]) v];
+// Half-width of the columns whose outward wall is thinner than exit_min_wall
+function exit_a(s, z, sg) = max([0, for (v = exit_vs) if (exit_rem(s, sg*v, z) < exit_min_wall) v]);
+// 45° closure toward the front (lower z): no roof steeper than 45° in print pose
+function exit_close(a) = [for (i = [0:len(a)-1])
+    max([for (j = [i:len(a)-1]) a[j] - (exit_zs[j] - exit_zs[i])])];
+// Trim window in (v, z) from per-height half-widths (right, left), extruded
+// outward from the bolt axis so only wall outward of the bore is removed
+module exit_window(wr, wl) {
+    idx = [for (i = [0:len(exit_zs)-1]) if (wr[i] > 0.001 || wl[i] > 0.001) i];
+    if (len(idx) > 1)
+        multmatrix([[0,0,1,0],[1,0,0,0],[0,1,0,0]])
+            linear_extrude(height = 40)
+                polygon(concat([for (i = idx) [wr[i], exit_zs[i]]],
+                               [for (k = [len(idx)-1:-1:0]) [-wl[idx[k]], exit_zs[idx[k]]]]));
+}
+module exit_trim(s) {
+    cr = exit_close([for (z = exit_zs) exit_a(s, z, 1)]);
+    cl = exit_close([for (z = exit_zs) exit_a(s, z, -1)]);
+    translate([s[0], s[1], 0]) rotate([0, 0, s[2]]) exit_window(cr, cl);
+}
+
+module p3_back() {
+    difference() {
+        back_half();
+        bolt_positions()
+            translate([0, 0, p3_landing])
+                cylinder(d=bolt_landing_dia, h=enclosure_depth-p3_landing+1);
+        for (s = exit_sites()) exit_trim(s);
+    }
+}
+
+// Tolerance coupon: the actual tweeter seat, blind pocket and adjacent driver
+// opening in print orientation, plus the complete 16 mm keyed binding-post stack.
+module p3_coupon() {
+    intersection() {
+        front_half();
+        translate([18, tweeter_y_offset+18, 0]) cube([30, 30, wall]);
+    }
+    translate([-bp_spacing/2, bp_y_offset+32, enclosure_depth])
+        rotate([180,0,0]) intersection() {
+            p3_back();
+            translate([bp_spacing/2-13, bp_y_offset-13, enclosure_depth-wall])
+                cube([26,26,wall+0.02]);
+        }
+}
+
+if (validation_export == 0) {
+    if (p3_part == "front") front_half();
+    else if (p3_part == "back") rotate([180,0,0]) p3_back();
+    else if (p3_part == "cavity") inner_cavity();
+    else if (p3_part == "port") intersection() {
+        port_bore();
+        translate([-baffle_width/2, -baffle_height/2, split_z])
+            cube([baffle_width, baffle_height, enclosure_depth-split_z]);
+    }
+    else if (p3_part == "coupon") p3_coupon();
+    else if (p3_part == "assembled") rotate([90,0,0]) {
+        color("SlateGray") front_half();
+        color("LightSlateGray") p3_back();
+    }
+    else assert(false, str("Unknown P3 part: ", p3_part));
+}
