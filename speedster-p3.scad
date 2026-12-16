@@ -60,13 +60,13 @@ assert(wall - tweeter_recess_depth - tweeter_insert_depth >= 2,
 
 // ===================== Woofer relief =====================
 // The driver seat, the 96.5 mm bore and the M4 insert pockets match B0.
-// Behind the bore, a 45° flare widens to woofer_relief_r (B0's opening at its
-// inner face) and then runs straight to the cavity. The woofer bore and the
-// tweeter recess are only 1.5 mm apart at the baffle face, so a flare that
-// started at z = 3 (above the 4 mm recess floor) thinned that web to about
-// 0.4 mm. Next to the tweeter, the flare start is delayed to relief_delay_z
-// and blends back to z = 3 with a cosine. The flare opens upward in the
-// baffle-down print pose, so the change adds no overhang.
+// Behind the bore, a 45° flare widens to woofer_relief_r (P3's flare cap,
+// 7 mm beyond the bore) and then runs straight to the cavity. The woofer
+// bore and the tweeter recess are only 1.5 mm apart at the baffle face, so a
+// flare that started at z = 3 (above the 4 mm recess floor) thinned that web
+// to about 0.4 mm. Next to the tweeter, the flare start is delayed to
+// relief_delay_z and blends back to z = 3 with a cosine. The flare opens
+// upward in the baffle-down print pose, so the change adds no overhang.
 woofer_relief_r = woofer_bore_r + 7; // 55.25
 assert(woofer_relief_r < 60 - baffle_rib_base_width/2, "Relief would undercut the ring");
 relief_delay_z = 5.0;   // flare start next to the tweeter (mm from the face)
@@ -109,7 +109,8 @@ module woofer_cutout() {
 // exits, wall outward of the bore that would be thinner than exit_min_wall
 // is trimmed, with a 45° closure toward the front, so the exit stays a
 // gradual slot and no new roof exceeds 45° in the back-down print pose.
-// The counterbores, landings, seals and outer silhouette are unchanged.
+// The counterbores, landings, seals and the rest of the outer silhouette are
+// unchanged from the untrimmed P3.
 exit_min_wall = 1.0;   // two 0.45 mm lines plus margin
 // Bolt sites at the split plane: [x, y, outward angle]
 function exit_sites() =
