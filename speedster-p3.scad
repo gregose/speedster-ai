@@ -41,16 +41,6 @@ tweeter_insert_depth = print_tweeter_pocket_depth;
 // boards together only far enough to keep their front edges and bosses in
 // the rear half.
 xover_z_start = max(90, split_z + 1);
-// The front and rear pillar cylinders share one radius. Tessellate their
-// continuous exterior once: a butt joint left sheets at the split, and a
-// small overlap still produced collinear triangles on the straight sides.
-module insert_pillars() {
-    shoulder = split_z + back_pillar_depth;
-    bolt_positions() rotate_extrude()
-        polygon([[0, wall], [pillar_dia/2, wall], [pillar_dia/2, shoulder],
-                 [0, shoulder+back_pillar_taper_h]]);
-}
-module back_pillars() {} // Already in the continuous profile above.
 
 // A plain taper landing would need a much longer joint screw. Keep the
 // documented M4x60 with 6 mm in the front insert after the O-ring recess.
@@ -62,6 +52,32 @@ assert(insert_depth - print_bolt_oring_depth > p3_joint_engagement);
 assert(tweeter_insert_depth >= 6.2, "Pocket must accept the 6 mm insert below flush");
 assert(wall - tweeter_recess_depth - tweeter_insert_depth >= 2,
        "Insufficient floor behind the blind tweeter pockets");
+
+// The top and bottom tapers leave only 0.06 mm to the cavity at the head
+// landing. Continue those two pillars as sleeves until buried in the wall.
+// full_enclosure() clips these to the cavity before cutting the bolt holes.
+// Allow a 1.2 mm perimeter stack on each side: the slicer can leave
+// a gap between the bore and cavity perimeters even on a 2 mm wall.
+p3_sleeve_r = 6.5;
+assert(p3_sleeve_r < pillar_dia/2, "Sleeve must fit inside the pillar");
+assert(p3_sleeve_r*cos(180/$fn) - bolt_landing_dia/2 >= 2 * 1.2,
+       "Insufficient cavity-side wall at the top and bottom counterbores");
+
+// Revolve each pillar once to avoid coincident edges at the split and
+// where the 15° taper meets the sleeve. The other six still taper to a point.
+module insert_pillars() {
+    r = pillar_dia/2;
+    shoulder = split_z + back_pillar_depth;
+    sleeve_start = shoulder + (r - p3_sleeve_r)/tan(back_pillar_taper_angle);
+    for (s = exit_sites()) {
+        tail = s[0] == 0
+            ? [[p3_sleeve_r, sleeve_start], [p3_sleeve_r, enclosure_depth], [0, enclosure_depth]]
+            : [[0, shoulder + back_pillar_taper_h]];
+        translate([s[0], s[1], 0]) rotate_extrude()
+            polygon(concat([[0, wall], [r, wall], [r, shoulder]], tail));
+    }
+}
+module back_pillars() {} // Already in the continuous profile above.
 
 // ===================== Port inlet and split =====================
 // B0 puts the port inlet exactly on the split, so its two half-space clips
