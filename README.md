@@ -2,6 +2,8 @@
 
 A 3D-printable [OpenSCAD](https://openscad.org/) enclosure for Paul Carmody's [Speedster](https://sites.google.com/site/undefinition/bookshelf-speakers/speedster) bookshelf speakers — designed from scratch with AI, optimized for FDM printing, and engineered to match Carmody's original acoustic spec.
 
+The specifications and print files below are for **B0**, the default enclosure. The [P3 candidate](docs/p3.md) has its own [CAD](speedster-p3.scad) and [damping fill guide](docs/p3-fill-instructions.md). P3 is not yet approved for production.
+
 | | |
 |---|---|
 | ![3/4 Front](renders/three_quarter_front.png) | ![3/4 Back](renders/three_quarter_back.png) |
