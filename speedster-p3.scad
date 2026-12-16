@@ -1,8 +1,9 @@
 // P3 enclosure candidate: in review, not approved for production.
 // B0 (speedster-ai.scad) remains the default model and is not changed here.
 // P3 uses 16 mm walls on a 231 mm deep cabinet, a local woofer relief that
-// keeps a 1.5 mm web to the tweeter recess, trimmed rear bolt exits and a
-// 142 mm port whose inlet no longer sets the cabinet split.
+// keeps a 1.5 mm web to the tweeter recess, trimmed rear bolt exits, a
+// reinforced port root and a 142 mm port whose inlet no longer sets the
+// cabinet split.
 // See docs/p3.md for the rationale and open items.
 //
 // Export (OpenSCAD 2026.02.04, use the CGAL backend for exact output):
@@ -136,6 +137,65 @@ module port_envelope() {
         port_tube_solid();
         translate([-100, -100, port_inlet_z])
             cube([200, 200, inner_back_z - port_inlet_z]);
+    }
+}
+
+// ===================== Port root =====================
+// At the inner back-wall face the 2.5 mm tube met the wall at a sharp corner,
+// and the bore's R10 exit fillet starts about 4.1 mm in front of that face.
+// That left about 1.4 mm between the bore and the cavity, and the six 2 mm
+// ribs cover only about 10% of the circumference. P3 adds a continuous 45°
+// collar to the port solid and doubles the rib length. Both are added before
+// port_bore() is subtracted, so the bore, its exit fillet and chamfer and the
+// entry bell are unchanged.
+port_rib_height = 30;     // B0: 15
+port_root_collar_h = 6;   // axial height above the inner back-wall face
+port_root_collar_w = 6;   // radial width at the inner back-wall face
+assert(port_root_collar_h == port_root_collar_w,
+       "The root collar must stay at 45° for the back-down print");
+// The tube, the entry bell and the collar are one revolved profile with B0's
+// $fn, so the collar toe is a profile vertex. A separate collar unioned onto
+// B0's cylinder left float-level sliver triangles around the toe.
+// Profile (r, z), solid to the axis like B0's cylinder:
+//   bell mouth (tube_r + flare_r, ps) to bell top (tube_r, ps + flare_r)
+//   straight tube r = tube_r up to the collar toe (wall face - h)
+//   45° collar to (tube_r + w, wall face), carried on 1 mm into the wall
+//   top at wall face + 1, as B0's cylinder
+module port_tube_solid() {
+    ps = port_inlet_z + 0.01;
+    inner_back_z = enclosure_depth - wall;
+    tube_r = (port_diameter + 2*port_wall_thick) / 2;
+    z0 = inner_back_z - port_root_collar_h;
+    z_top = ps + port_length + 1 - 0.01;
+    entry = port_entry_flare_r > 0
+        ? [[tube_r + port_entry_flare_r, ps], [tube_r, ps + port_entry_flare_r]]
+        : [[tube_r, ps]];
+    translate([port_x_offset, port_y_offset, 0])
+        rotate_extrude($fn = $fn)
+            polygon(concat([[0, ps]], entry,
+                           [[tube_r, z0],
+                            [tube_r + port_root_collar_w + (z_top - inner_back_z), z_top],
+                            [0, z_top]]));
+}
+// B0's rib feet stop at the nominal wall plane, but inner_cavity() runs 0.01 mm
+// past it, so in CAD each foot sits 0.01 mm above the wall face. Here the foot
+// strip runs 1 mm into the wall. full_enclosure() clips the ribs with
+// inner_cavity(), so each foot ends on the cavity face and joins the wall,
+// including beyond the collar. The rib shape inside the cavity is B0's.
+module port_ribs() {
+    port_end_z = enclosure_depth - wall;
+    tube_outer_r = (port_diameter + 2*port_wall_thick) / 2;
+    translate([port_x_offset, port_y_offset, 0])
+    for (i = [0:port_rib_count-1]) {
+        rotate([0, 0, i * 360/port_rib_count])
+        hull() {
+            translate([tube_outer_r - 0.5, -port_rib_thick/2,
+                       port_end_z - port_rib_height])
+                cube([1, port_rib_thick, port_rib_height]);
+            translate([tube_outer_r, -port_rib_thick/2,
+                       port_end_z - 1])
+                cube([port_rib_extent, port_rib_thick, 2]);
+        }
     }
 }
 
