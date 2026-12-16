@@ -1,7 +1,8 @@
 // P3 enclosure candidate: in review, not approved for production.
 // B0 (speedster-ai.scad) remains the default model and is not changed here.
 // P3 uses 16 mm walls on a 231 mm deep cabinet, a local woofer relief that
-// keeps a 1.5 mm web to the tweeter recess, and trimmed rear bolt exits.
+// keeps a 1.5 mm web to the tweeter recess, trimmed rear bolt exits and a
+// 142 mm port whose inlet no longer sets the cabinet split.
 // See docs/p3.md for the rationale and open items.
 //
 // Export (OpenSCAD 2026.02.04, use the CGAL backend for exact output):
@@ -18,7 +19,9 @@ render_mode = -1;
 p3_part = "assembled"; // assembled, front, back, cavity, port, coupon
 
 // Cabinet dimensions. port_length is the tube inside the 16 mm rear panel:
-// 120.9 + 16 = 136.9 mm physical, with the port entry at split_z = 94.1.
+// 126 + 16 = 142 mm physical, with the port inlet at z = 89.0. B0 derives the
+// split from the port (depth - wall - port_length). P3 fixes the split at
+// z = 94.1 instead, so changing the port length does not move the joint.
 wall = 16;
 baffle_width = 192;
 baffle_height = 276;
@@ -27,7 +30,8 @@ back_height = 223;
 baffle_corner_r = 21;
 back_corner_r = 23;
 enclosure_depth = 231;
-port_length = 120.9;
+port_length = 126;
+split_z = 94.1;
 bolt_inset = 18;
 tongue_inset = 8;
 
@@ -57,6 +61,83 @@ assert(insert_depth - print_bolt_oring_depth > p3_joint_engagement);
 assert(tweeter_insert_depth >= 6.2, "Pocket must accept the 6 mm insert below flush");
 assert(wall - tweeter_recess_depth - tweeter_insert_depth >= 2,
        "Insufficient floor behind the blind tweeter pockets");
+
+// ===================== Port inlet and split =====================
+// B0 puts the port inlet exactly on the split, so its two half-space clips
+// never cut the port. P3's inlet is 5.1 mm ahead of the fixed split. The clips
+// alone would leave the front of the 15 mm entry bell as a loose ring in the
+// front half and cut the bell at the joint. Instead the rear half owns all
+// port material ahead of the split. It prints back-face-down, so it needs no
+// flat inner plane at the joint.
+port_inlet_z = enclosure_depth - wall - port_length;   // 89.0
+port_bell_r = port_diameter/2 + port_entry_flare_r + port_wall_thick; // bell OD/2 at the inlet
+port_owner_r = port_bell_r + 0.5;
+assert(port_inlet_z <= split_z, "The port inlet must be at or ahead of the split");
+assert(tweeter_env_total_depth <= port_inlet_z,
+       str("Tweeter envelope (", tweeter_env_total_depth,
+           ") overlaps the port inlet (", port_inlet_z, ")"));
+// B0's own height check uses the split. The bell is now the rear half's
+// front-most feature, so check its actual height (H2D build height 325 mm).
+assert(enclosure_depth - port_inlet_z <= 325, "Rear half exceeds the H2D build height");
+// The front half must have nothing inside the port's region: check the
+// nearest front features, the joint pillars.
+p3_port_pillar_gap = min([for (s = exit_sites())
+    norm([s[0] - port_x_offset, s[1] - port_y_offset]) - pillar_dia/2 - port_owner_r]);
+assert(p3_port_pillar_gap > 0, "The port region reaches a joint pillar");
+echo(str("P3 port: inlet z = ", port_inlet_z, ", split z = ", split_z,
+         ", length through the rear panel = ", enclosure_depth - port_inlet_z,
+         " mm (also the rear half's print height), pillar gap = ", p3_port_pillar_gap, " mm"));
+// Region owned by the rear half: the port and bell ahead of the split, to
+// 1 mm past it so the union overlaps the rear half instead of touching it.
+module port_forward_region() {
+    if (port_inlet_z < split_z)
+        translate([port_x_offset, port_y_offset, port_inlet_z - 1])
+            cylinder(r = port_owner_r, h = split_z - port_inlet_z + 2);
+}
+module front_half_base() {
+    difference() {
+        union() {
+            intersection() {
+                full_enclosure();
+                front_block();
+            }
+            intersection() {
+                outer_shape();
+                tongue();
+            }
+        }
+        pillar_interlock_recesses();
+        port_forward_region();
+    }
+}
+module back_half() {
+    union() {
+        difference() {
+            union() {
+                intersection() {
+                    full_enclosure();
+                    back_block();
+                }
+                intersection() {
+                    full_enclosure();
+                    port_forward_region();
+                }
+            }
+            bolt_counterbores();
+            groove();
+        }
+        pillar_interlock_bosses();
+    }
+}
+// Validation envelope: clip at the actual inlet, not at the split.
+module port_envelope() {
+    inner_back_z = enclosure_depth - wall;
+    intersection() {
+        port_tube_solid();
+        translate([-100, -100, port_inlet_z])
+            cube([200, 200, inner_back_z - port_inlet_z]);
+    }
+}
 
 // ===================== Woofer relief =====================
 // The driver seat, the 96.5 mm bore and the M4 insert pockets match B0.
@@ -193,8 +274,8 @@ if (validation_export == 0) {
     else if (p3_part == "cavity") inner_cavity();
     else if (p3_part == "port") intersection() {
         port_bore();
-        translate([-baffle_width/2, -baffle_height/2, split_z])
-            cube([baffle_width, baffle_height, enclosure_depth-split_z]);
+        translate([-baffle_width/2, -baffle_height/2, port_inlet_z])
+            cube([baffle_width, baffle_height, enclosure_depth-port_inlet_z]);
     }
     else if (p3_part == "coupon") p3_coupon();
     else if (p3_part == "assembled") rotate([90,0,0]) {
