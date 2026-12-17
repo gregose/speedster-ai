@@ -2,11 +2,13 @@
 
 Complete instructions for printing, calibrating, assembling, and testing the SpeedsterAI enclosure. For a project overview, see the [README](../README.md).
 
-The print settings and calibration below are for **B0**. For the **P3 candidate**, see
-[P3 exports](p3.md#exporting) and [open fit checks](p3.md#open-items) before assembly.
-P3 is not yet physically qualified.
+**B0** is the default enclosure. For the **P3 candidate**, use the
+[P3 validation settings](#p3-validation-settings) and [P3 exports](p3.md#exporting)
+instead of the B0 profile.
 
 ## Print Settings
+
+### B0 default
 
 **Material:** PETG (mandatory for airtightness and stiffness)
 
@@ -23,6 +25,32 @@ P3 is not yet physically qualified.
 **Print orientation:**
 - **Front half:** Baffle face DOWN (split face up) — roundover profile designed for ≤45° overhang; best surface finish on visible face
 - **Back half:** Flat back face DOWN (split face up) — large flat surface on build plate for best adhesion
+
+### P3 validation settings
+
+For both halves of P3's 16 mm shell, validate **6 wall loops and 35% cubic infill**,
+not the 25% economy option. These are selected for validation, not approved. Orient
+the front baffle-down and the rear back-face-down. Do not copy the B0 gyroid settings
+or treat the earlier three-loop P3 slices as validation of this profile.
+
+Use **normal supports** (not tree) with a **support interface** beneath the broad
+face-down driver recesses. After printing, check that the support comes out of all
+eight driver insert pockets (four woofer, four tweeter) and leaves them clear for
+the inserts.
+
+At these final settings, print the [tolerance tests](#tolerance-test-print) and the
+[P3 hardware coupon](p3.md#exporting) before committing to the full build:
+
+1. **Dry fit:** the tolerance-test fits and the P3 coupon's tweeter seat, blind pocket
+   and binding-post panel.
+2. **C4:** retune cord compression for the new material.
+3. **C5:** regenerate the [C5 set](#c5-cord-and-o-ring-test) at the derived depth and
+   confirm it.
+
+These are [settings to validate](p3.md#stage-14-decision-what-to-validate), not a
+qualified print profile. Check the sliced walls and supports on both halves; the
+[P3 open items](p3.md#open-items) list the hardware fits still to confirm.
+The 8 mm blind tweeter pockets remain unapproved.
 
 ## Tolerance Test Print
 
@@ -47,7 +75,9 @@ Separate the groups in your slicer and use their intended print directions. The 
 | Horizontal plate (B1) | M3 crossover boss insert | Bores enter from side face (Y axis) |
 | Mating pieces (C1–C3) | Tongue, groove strip, interlock boss/recess | Flat on bed |
 
-**Use the same print settings as the final enclosure** (PETG, 0.2mm layers, 5–6 perimeters) so the tolerances transfer accurately.
+**Match the enclosure settings** so the tolerances transfer accurately. For B0,
+use PETG, 0.2mm layers and 5–6 perimeters. For P3, print the tolerance tests and the
+[P3 coupon](p3.md#exporting) with the [P3 validation settings](#p3-validation-settings).
 
 ### Testing Each Feature
 
