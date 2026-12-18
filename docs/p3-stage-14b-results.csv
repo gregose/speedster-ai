@@ -1,0 +1,370 @@
+section,quantity,setting,material_case,value,unit,evidence,wall_pressure_proxy,P3_system_cavity
+Wall ratio,100-250 Hz mean linear ratio in dB,P3 35%,nominal,-37.56056,dB,modelled,20 g lumped,n/a
+Power addition,100-250 Hz maximum,P3 35%,nominal,0.001493103,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,250-500 Hz mean linear ratio in dB,P3 35%,nominal,-33.77056,dB,modelled,20 g lumped,n/a
+Power addition,250-500 Hz maximum,P3 35%,nominal,0.007344024,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,500-1000 Hz mean linear ratio in dB,P3 35%,nominal,-35.55043,dB,modelled,20 g lumped,n/a
+Power addition,500-1000 Hz maximum,P3 35%,nominal,0.007078537,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,100-1000 Hz mean linear ratio in dB,P3 35%,nominal,-35.52873,dB,modelled,20 g lumped,n/a
+Power addition,100-1000 Hz maximum,P3 35%,nominal,0.007344024,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,100-1000 Hz peak,P3 35%,nominal,-27.68455,dB,modelled,20 g lumped,n/a
+Wall ratio,100-1000 Hz peak location,P3 35%,nominal,305.9023,Hz,modelled,20 g lumped,n/a
+Structure,First elastic mode,P3 35%,nominal,218.67,Hz,modelled,n/a,n/a
+On axis 100-1000 Hz,In phase maximum,P3 35%,nominal,0.3501781,dB,conditional bound,20 g lumped,100 g distributed
+On axis 100-1000 Hz,Opposite phase minimum,P3 35%,nominal,-0.364891,dB,conditional bound,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,In phase maximum,P3 35%,nominal,0.3513384,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,Opposite phase minimum,P3 35%,nominal,-0.366151,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,In phase maximum in 100-250 Hz,P3 35%,nominal,0.350769,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,Power addition maximum,P3 35%,nominal,0.007393724,dB,sensitivity,20 g lumped,100 g distributed
+Margin 100-1000 Hz,Power +0.1 dB,P3 35%,nominal,11.38708,dB,assumed screen,20 g lumped,100 g distributed
+Margin 100-1000 Hz,On axis in phase +1 dB,P3 35%,nominal,9.44334,dB,assumed screen,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs central MDF,P3 35%,nominal,-0.6297901,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs B0,P3 35%,nominal,-0.8889705,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs nine MDF cases: min,P3 35%,nominal,-0.9326686,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs nine MDF cases: max,P3 35%,nominal,-0.2084958,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs central MDF,P3 35%,nominal,-0.0173901,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs B0,P3 35%,nominal,-0.05375961,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs nine MDF cases: min,P3 35%,nominal,-0.05253467,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs nine MDF cases: max,P3 35%,nominal,-0.0172785,dB,modelled,20 g lumped,100 g distributed
+Listening window,100-300 Hz mean vs central MDF,P3 35%,nominal,-0.5799507,dB,modelled,20 g lumped,100 g distributed
+Listening window,100-300 Hz mean vs B0,P3 35%,nominal,-0.8049774,dB,modelled,20 g lumped,100 g distributed
+Listening window,300-1000 Hz mean vs central MDF,P3 35%,nominal,0.3267944,dB,modelled,20 g lumped,100 g distributed
+Listening window,300-1000 Hz mean vs B0,P3 35%,nominal,0.1901167,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,100-300 Hz mean vs central MDF,P3 35%,nominal,-0.6160829,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,100-300 Hz mean vs B0,P3 35%,nominal,-0.861399,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,300-1000 Hz mean vs central MDF,P3 35%,nominal,0.1410525,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,300-1000 Hz mean vs B0,P3 35%,nominal,0.05373947,dB,modelled,20 g lumped,100 g distributed
+100 g lumped load check,100-250 Hz mean wall ratio,P3 35%,nominal,-37.88989,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,250-500 Hz mean wall ratio,P3 35%,nominal,-33.73812,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,500-1000 Hz mean wall ratio,P3 35%,nominal,-35.55613,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,100-1000 Hz mean wall ratio,P3 35%,nominal,-35.59499,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,Wall peak location 100-1000 Hz,P3 35%,nominal,305.9023,Hz,sensitivity,100 g lumped,n/a
+Wall ratio,100-250 Hz mean linear ratio in dB,P3 25%,nominal,-36.33291,dB,modelled,20 g lumped,n/a
+Power addition,100-250 Hz maximum,P3 25%,nominal,0.002121295,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,250-500 Hz mean linear ratio in dB,P3 25%,nominal,-31.66247,dB,modelled,20 g lumped,n/a
+Power addition,250-500 Hz maximum,P3 25%,nominal,0.009471849,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,500-1000 Hz mean linear ratio in dB,P3 25%,nominal,-36.5432,dB,modelled,20 g lumped,n/a
+Power addition,500-1000 Hz maximum,P3 25%,nominal,0.003420551,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,100-1000 Hz mean linear ratio in dB,P3 25%,nominal,-34.39059,dB,modelled,20 g lumped,n/a
+Power addition,100-1000 Hz maximum,P3 25%,nominal,0.009471849,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,100-1000 Hz peak,P3 25%,nominal,-26.58629,dB,modelled,20 g lumped,n/a
+Wall ratio,100-1000 Hz peak location,P3 25%,nominal,285.1171,Hz,modelled,20 g lumped,n/a
+Structure,First elastic mode,P3 25%,nominal,209.26,Hz,modelled,n/a,n/a
+On axis 100-1000 Hz,In phase maximum,P3 25%,nominal,0.3966633,dB,conditional bound,20 g lumped,100 g distributed
+On axis 100-1000 Hz,Opposite phase minimum,P3 25%,nominal,-0.4156484,dB,conditional bound,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,In phase maximum,P3 25%,nominal,0.3975653,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,Opposite phase minimum,P3 25%,nominal,-0.416639,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,In phase maximum in 100-250 Hz,P3 25%,nominal,0.3969342,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,Power addition maximum,P3 25%,nominal,0.009515923,dB,sensitivity,20 g lumped,100 g distributed
+Margin 100-1000 Hz,Power +0.1 dB,P3 25%,nominal,10.28101,dB,assumed screen,20 g lumped,100 g distributed
+Margin 100-1000 Hz,On axis in phase +1 dB,P3 25%,nominal,8.337269,dB,assumed screen,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs central MDF,P3 25%,nominal,-0.6291889,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs B0,P3 25%,nominal,-0.8883692,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs nine MDF cases: min,P3 25%,nominal,-0.9320674,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs nine MDF cases: max,P3 25%,nominal,-0.2078946,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs central MDF,P3 25%,nominal,-0.01721718,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs B0,P3 25%,nominal,-0.05358669,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs nine MDF cases: min,P3 25%,nominal,-0.05236175,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs nine MDF cases: max,P3 25%,nominal,-0.01710558,dB,modelled,20 g lumped,100 g distributed
+Listening window,100-300 Hz mean vs central MDF,P3 25%,nominal,-0.5793494,dB,modelled,20 g lumped,100 g distributed
+Listening window,100-300 Hz mean vs B0,P3 25%,nominal,-0.8043762,dB,modelled,20 g lumped,100 g distributed
+Listening window,300-1000 Hz mean vs central MDF,P3 25%,nominal,0.3269673,dB,modelled,20 g lumped,100 g distributed
+Listening window,300-1000 Hz mean vs B0,P3 25%,nominal,0.1902896,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,100-300 Hz mean vs central MDF,P3 25%,nominal,-0.6154816,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,100-300 Hz mean vs B0,P3 25%,nominal,-0.8607977,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,300-1000 Hz mean vs central MDF,P3 25%,nominal,0.1412254,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,300-1000 Hz mean vs B0,P3 25%,nominal,0.05391238,dB,modelled,20 g lumped,100 g distributed
+100 g lumped load check,100-250 Hz mean wall ratio,P3 25%,nominal,-36.64592,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,250-500 Hz mean wall ratio,P3 25%,nominal,-31.70838,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,500-1000 Hz mean wall ratio,P3 25%,nominal,-36.57469,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,100-1000 Hz mean wall ratio,P3 25%,nominal,-34.49986,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,Wall peak location 100-1000 Hz,P3 25%,nominal,352.1289,Hz,sensitivity,100 g lumped,n/a
+Wall ratio,100-250 Hz mean linear ratio in dB,P3 35%,softer,-35.48494,dB,modelled,20 g lumped,n/a
+Power addition,100-250 Hz maximum,P3 35%,softer,0.002695818,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,250-500 Hz mean linear ratio in dB,P3 35%,softer,-30.10485,dB,modelled,20 g lumped,n/a
+Power addition,250-500 Hz maximum,P3 35%,softer,0.02625046,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,500-1000 Hz mean linear ratio in dB,P3 35%,softer,-35.49188,dB,modelled,20 g lumped,n/a
+Power addition,500-1000 Hz maximum,P3 35%,softer,0.005251158,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,100-1000 Hz mean linear ratio in dB,P3 35%,softer,-33.09515,dB,modelled,20 g lumped,n/a
+Power addition,100-1000 Hz maximum,P3 35%,softer,0.02625046,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,100-1000 Hz peak,P3 35%,softer,-22.15781,dB,modelled,20 g lumped,n/a
+Wall ratio,100-1000 Hz peak location,P3 35%,softer,320.5942,Hz,modelled,20 g lumped,n/a
+Structure,First elastic mode,P3 35%,softer,196.26,Hz,modelled,n/a,n/a
+On axis 100-1000 Hz,In phase maximum,P3 35%,softer,0.6512738,dB,conditional bound,20 g lumped,100 g distributed
+On axis 100-1000 Hz,Opposite phase minimum,P3 35%,softer,-0.704094,dB,conditional bound,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,In phase maximum,P3 35%,softer,0.6523199,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,Opposite phase minimum,P3 35%,softer,-0.7053169,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,In phase maximum in 100-250 Hz,P3 35%,softer,0.4309806,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,Power addition maximum,P3 35%,softer,0.0263378,dB,sensitivity,20 g lumped,100 g distributed
+Margin 100-1000 Hz,Power +0.1 dB,P3 35%,softer,5.845595,dB,assumed screen,20 g lumped,100 g distributed
+Margin 100-1000 Hz,On axis in phase +1 dB,P3 35%,softer,3.901853,dB,assumed screen,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs central MDF,P3 35%,softer,-0.6286607,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs B0,P3 35%,softer,-0.887841,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs nine MDF cases: min,P3 35%,softer,-0.9315392,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs nine MDF cases: max,P3 35%,softer,-0.2073664,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs central MDF,P3 35%,softer,-0.01666953,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs B0,P3 35%,softer,-0.05303904,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs nine MDF cases: min,P3 35%,softer,-0.0518141,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs nine MDF cases: max,P3 35%,softer,-0.01655793,dB,modelled,20 g lumped,100 g distributed
+Listening window,100-300 Hz mean vs central MDF,P3 35%,softer,-0.5788212,dB,modelled,20 g lumped,100 g distributed
+Listening window,100-300 Hz mean vs B0,P3 35%,softer,-0.803848,dB,modelled,20 g lumped,100 g distributed
+Listening window,300-1000 Hz mean vs central MDF,P3 35%,softer,0.327515,dB,modelled,20 g lumped,100 g distributed
+Listening window,300-1000 Hz mean vs B0,P3 35%,softer,0.1908372,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,100-300 Hz mean vs central MDF,P3 35%,softer,-0.6149534,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,100-300 Hz mean vs B0,P3 35%,softer,-0.8602695,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,300-1000 Hz mean vs central MDF,P3 35%,softer,0.141773,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,300-1000 Hz mean vs B0,P3 35%,softer,0.05446004,dB,modelled,20 g lumped,100 g distributed
+100 g lumped load check,100-250 Hz mean wall ratio,P3 35%,softer,-35.76648,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,250-500 Hz mean wall ratio,P3 35%,softer,-30.26442,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,500-1000 Hz mean wall ratio,P3 35%,softer,-35.55379,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,100-1000 Hz mean wall ratio,P3 35%,softer,-33.26487,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,Wall peak location 100-1000 Hz,P3 35%,softer,320.5942,Hz,sensitivity,100 g lumped,n/a
+Wall ratio,100-250 Hz mean linear ratio in dB,P3 25%,softer,-32.97043,dB,modelled,20 g lumped,n/a
+Power addition,100-250 Hz maximum,P3 25%,softer,0.009961097,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,250-500 Hz mean linear ratio in dB,P3 25%,softer,-29.73298,dB,modelled,20 g lumped,n/a
+Power addition,250-500 Hz maximum,P3 25%,softer,0.03067123,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,500-1000 Hz mean linear ratio in dB,P3 25%,softer,-34.5987,dB,modelled,20 g lumped,n/a
+Power addition,500-1000 Hz maximum,P3 25%,softer,0.004935965,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,100-1000 Hz mean linear ratio in dB,P3 25%,softer,-32.04874,dB,modelled,20 g lumped,n/a
+Power addition,100-1000 Hz maximum,P3 25%,softer,0.03067123,dB,modelled,20 g lumped,100 g distributed
+Wall ratio,100-1000 Hz peak,P3 25%,softer,-21.3375,dB,modelled,20 g lumped,n/a
+Wall ratio,100-1000 Hz peak location,P3 25%,softer,305.9023,Hz,modelled,20 g lumped,n/a
+Structure,First elastic mode,P3 25%,softer,185.28,Hz,modelled,n/a,n/a
+On axis 100-1000 Hz,In phase maximum,P3 25%,softer,0.7020772,dB,conditional bound,20 g lumped,100 g distributed
+On axis 100-1000 Hz,Opposite phase minimum,P3 25%,softer,-0.7638559,dB,conditional bound,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,In phase maximum,P3 25%,softer,0.7142402,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,Opposite phase minimum,P3 25%,softer,-0.7782772,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,In phase maximum in 100-250 Hz,P3 25%,softer,0.7051198,dB,sensitivity,20 g lumped,100 g distributed
+Nine shifts 100-1000 Hz,Power addition maximum,P3 25%,softer,0.03178417,dB,sensitivity,20 g lumped,100 g distributed
+Margin 100-1000 Hz,Power +0.1 dB,P3 25%,softer,5.167439,dB,assumed screen,20 g lumped,100 g distributed
+Margin 100-1000 Hz,On axis in phase +1 dB,P3 25%,softer,3.223697,dB,assumed screen,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs central MDF,P3 25%,softer,-0.6274567,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs B0,P3 25%,softer,-0.8866371,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs nine MDF cases: min,P3 25%,softer,-0.9303352,dB,modelled,20 g lumped,100 g distributed
+Sound power,100-300 Hz mean vs nine MDF cases: max,P3 25%,softer,-0.2061624,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs central MDF,P3 25%,softer,-0.01671226,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs B0,P3 25%,softer,-0.05308177,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs nine MDF cases: min,P3 25%,softer,-0.05185683,dB,modelled,20 g lumped,100 g distributed
+Sound power,300-1000 Hz mean vs nine MDF cases: max,P3 25%,softer,-0.01660066,dB,modelled,20 g lumped,100 g distributed
+Listening window,100-300 Hz mean vs central MDF,P3 25%,softer,-0.5776172,dB,modelled,20 g lumped,100 g distributed
+Listening window,100-300 Hz mean vs B0,P3 25%,softer,-0.802644,dB,modelled,20 g lumped,100 g distributed
+Listening window,300-1000 Hz mean vs central MDF,P3 25%,softer,0.3274722,dB,modelled,20 g lumped,100 g distributed
+Listening window,300-1000 Hz mean vs B0,P3 25%,softer,0.1907945,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,100-300 Hz mean vs central MDF,P3 25%,softer,-0.6137495,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,100-300 Hz mean vs B0,P3 25%,softer,-0.8590655,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,300-1000 Hz mean vs central MDF,P3 25%,softer,0.1417303,dB,modelled,20 g lumped,100 g distributed
+Predicted in-room,300-1000 Hz mean vs B0,P3 25%,softer,0.05441731,dB,modelled,20 g lumped,100 g distributed
+100 g lumped load check,100-250 Hz mean wall ratio,P3 25%,softer,-33.16079,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,250-500 Hz mean wall ratio,P3 25%,softer,-29.95139,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,500-1000 Hz mean wall ratio,P3 25%,softer,-34.67207,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,100-1000 Hz mean wall ratio,P3 25%,softer,-32.2333,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,Wall peak location 100-1000 Hz,P3 25%,softer,305.9023,Hz,sensitivity,100 g lumped,n/a
+Wall ratio,100-250 Hz mean linear ratio in dB,MDF,n/a,-42.31002,dB,modelled,20 g lumped,n/a
+Power addition,100-250 Hz maximum,MDF,n/a,0.0002867797,dB,modelled,20 g lumped,n/a
+Wall ratio,250-500 Hz mean linear ratio in dB,MDF,n/a,-32.19508,dB,modelled,20 g lumped,n/a
+Power addition,250-500 Hz maximum,MDF,n/a,0.03384438,dB,modelled,20 g lumped,n/a
+Wall ratio,500-1000 Hz mean linear ratio in dB,MDF,n/a,-20.15473,dB,modelled,20 g lumped,n/a
+Power addition,500-1000 Hz maximum,MDF,n/a,0.353458,dB,modelled,20 g lumped,n/a
+Wall ratio,100-1000 Hz mean linear ratio in dB,MDF,n/a,-25.02654,dB,modelled,20 g lumped,n/a
+Power addition,100-1000 Hz maximum,MDF,n/a,0.353458,dB,modelled,20 g lumped,n/a
+Wall ratio,100-1000 Hz peak,MDF,n/a,-10.66475,dB,modelled,20 g lumped,n/a
+Wall ratio,100-1000 Hz peak location,MDF,n/a,737.1838,Hz,modelled,20 g lumped,n/a
+On axis 100-1000 Hz,In phase maximum,MDF,n/a,2.219788,dB,conditional bound,20 g lumped,n/a
+On axis 100-1000 Hz,Opposite phase minimum,MDF,n/a,-2.989376,dB,conditional bound,20 g lumped,n/a
+Wall ratio,100-250 Hz mean linear ratio in dB,B0,n/a,-25.3125,dB,modelled,20 g lumped,n/a
+Power addition,100-250 Hz maximum,B0,n/a,0.0189122,dB,modelled,20 g lumped,n/a
+Wall ratio,250-500 Hz mean linear ratio in dB,B0,n/a,-18.39525,dB,modelled,20 g lumped,n/a
+Power addition,250-500 Hz maximum,B0,n/a,0.4916927,dB,modelled,20 g lumped,n/a
+Wall ratio,500-1000 Hz mean linear ratio in dB,B0,n/a,-21.66486,dB,modelled,20 g lumped,n/a
+Power addition,500-1000 Hz maximum,B0,n/a,0.3383601,dB,modelled,20 g lumped,n/a
+Wall ratio,100-1000 Hz mean linear ratio in dB,B0,n/a,-21.20633,dB,modelled,20 g lumped,n/a
+Power addition,100-1000 Hz maximum,B0,n/a,0.4916927,dB,modelled,20 g lumped,n/a
+Wall ratio,100-1000 Hz peak,B0,n/a,-9.207967,dB,modelled,20 g lumped,n/a
+Wall ratio,100-1000 Hz peak location,B0,n/a,356.2828,Hz,modelled,20 g lumped,n/a
+On axis 100-1000 Hz,In phase maximum,B0,n/a,2.582377,dB,conditional bound,20 g lumped,n/a
+On axis 100-1000 Hz,Opposite phase minimum,B0,n/a,-3.691482,dB,conditional bound,20 g lumped,n/a
+Compliance,Wall compliance as extra air,P3 rigid,n/a,0,L,modelled,n/a,100 g distributed
+Compliance,Tuning from interpolated impedance saddle,P3 rigid,n/a,55.42364,Hz,modelled,n/a,100 g distributed
+Compliance,F3 on axis,P3 rigid,n/a,60.9693,Hz,modelled,n/a,100 g distributed
+Compliance,F6 on axis,P3 rigid,n/a,50.34111,Hz,modelled,n/a,100 g distributed
+Compliance,F3 half-space,P3 rigid,n/a,53.15187,Hz,modelled,n/a,100 g distributed
+Compliance,F6 half-space,P3 rigid,n/a,45.5147,Hz,modelled,n/a,100 g distributed
+Compliance,Peak port speed 20-200 Hz at 2.83 V (bass grid),P3 rigid,n/a,6.931857,m/s,modelled,n/a,100 g distributed
+Compliance,Peak cone travel at 25 Hz at 2.83 V,P3 rigid,n/a,3.903699,mm,modelled,n/a,100 g distributed
+Compliance,Minimum nominal power for port limit 25-200 Hz,P3 rigid,n/a,12.04236,W,modelled,n/a,100 g distributed
+Compliance alternative driver,F3 on axis,P3 rigid,n/a,54.12082,Hz,modelled,n/a,100 g distributed
+Compliance alternative driver,F6 on axis,P3 rigid,n/a,45.38632,Hz,modelled,n/a,100 g distributed
+Compliance,Output near 30 Hz limited by excursion,P3 rigid,n/a,63.04942,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 30 Hz,P3 rigid,n/a,10.15042,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 30 Hz,P3 rigid,n/a,3.574651,ms,modelled,n/a,100 g distributed
+Compliance,Output near 40 Hz limited by excursion,P3 rigid,n/a,75.60698,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 40 Hz,P3 rigid,n/a,11.03705,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 40 Hz,P3 rigid,n/a,7.88383,ms,modelled,n/a,100 g distributed
+Compliance,Output near 50 Hz limited by port,P3 rigid,n/a,82.70141,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 50 Hz,P3 rigid,n/a,9.62591,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 50 Hz,P3 rigid,n/a,7.798826,ms,modelled,n/a,100 g distributed
+Compliance,Output near 63 Hz limited by port,P3 rigid,n/a,88.57473,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 63 Hz,P3 rigid,n/a,6.817773,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 63 Hz,P3 rigid,n/a,5.596054,ms,modelled,n/a,100 g distributed
+Compliance,Output near 80 Hz limited by thermal,P3 rigid,n/a,92.17951,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Output near 100 Hz limited by thermal,P3 rigid,n/a,93.80178,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Wall compliance as extra air,P3 35%,nominal,0.06863733,L,modelled,n/a,100 g distributed
+Compliance,Tuning from interpolated impedance saddle,P3 35%,nominal,55.15761,Hz,modelled,n/a,100 g distributed
+Compliance,F3 on axis,P3 35%,nominal,60.01005,Hz,modelled,n/a,100 g distributed
+Compliance,F6 on axis,P3 35%,nominal,51.16582,Hz,modelled,n/a,100 g distributed
+Compliance,F3 half-space,P3 35%,nominal,53.83122,Hz,modelled,n/a,100 g distributed
+Compliance,F6 half-space,P3 35%,nominal,45.84373,Hz,modelled,n/a,100 g distributed
+Compliance,Peak port speed 20-200 Hz at 2.83 V (bass grid),P3 35%,nominal,6.848037,m/s,modelled,n/a,100 g distributed
+Compliance,Peak cone travel at 25 Hz at 2.83 V,P3 35%,nominal,3.903693,mm,modelled,n/a,100 g distributed
+Compliance,Minimum nominal power for port limit 25-200 Hz,P3 35%,nominal,12.33896,W,modelled,n/a,100 g distributed
+Compliance alternative driver,F3 on axis,P3 35%,nominal,54.81688,Hz,modelled,n/a,100 g distributed
+Compliance alternative driver,F6 on axis,P3 35%,nominal,45.83136,Hz,modelled,n/a,100 g distributed
+Compliance,Output near 30 Hz limited by excursion,P3 35%,nominal,63.04975,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 30 Hz,P3 35%,nominal,10.19705,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 30 Hz,P3 35%,nominal,3.62308,ms,modelled,n/a,100 g distributed
+Limit conventions,Matched minus rigid limits near 30 Hz,P3 35%,nominal,0.005359355,dB,modelled,n/a,100 g distributed
+Compliance,Output near 40 Hz limited by excursion,P3 35%,nominal,75.5999,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 40 Hz,P3 35%,nominal,11.03739,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 40 Hz,P3 35%,nominal,7.889258,ms,modelled,n/a,100 g distributed
+Limit conventions,Matched minus rigid limits near 40 Hz,P3 35%,nominal,0.05598938,dB,modelled,n/a,100 g distributed
+Compliance,Output near 50 Hz limited by port,P3 35%,nominal,82.71136,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 50 Hz,P3 35%,nominal,8.751418,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 50 Hz,P3 35%,nominal,6.958697,ms,modelled,n/a,100 g distributed
+Limit conventions,Matched minus rigid limits near 50 Hz,P3 35%,nominal,0.2531785,dB,modelled,n/a,100 g distributed
+Compliance,Output near 63 Hz limited by port,P3 35%,nominal,88.56172,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 63 Hz,P3 35%,nominal,7.467484,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 63 Hz,P3 35%,nominal,6.219869,ms,modelled,n/a,100 g distributed
+Limit conventions,Matched minus rigid limits near 63 Hz,P3 35%,nominal,-0.2653335,dB,modelled,n/a,100 g distributed
+Compliance,Output near 80 Hz limited by thermal,P3 35%,nominal,92.27666,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Output near 100 Hz limited by thermal,P3 35%,nominal,93.83978,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Wall compliance as extra air,P3 25%,nominal,0.07769814,L,modelled,n/a,100 g distributed
+Compliance,Tuning from interpolated impedance saddle,P3 25%,nominal,55.12271,Hz,modelled,n/a,100 g distributed
+Compliance,F3 on axis,P3 25%,nominal,59.89588,Hz,modelled,n/a,100 g distributed
+Compliance,F6 on axis,P3 25%,nominal,51.28051,Hz,modelled,n/a,100 g distributed
+Compliance,F3 half-space,P3 25%,nominal,53.90005,Hz,modelled,n/a,100 g distributed
+Compliance,F6 half-space,P3 25%,nominal,45.89055,Hz,modelled,n/a,100 g distributed
+Compliance,Peak port speed 20-200 Hz at 2.83 V (bass grid),P3 25%,nominal,6.837533,m/s,modelled,n/a,100 g distributed
+Compliance,Peak cone travel at 25 Hz at 2.83 V,P3 25%,nominal,3.903691,mm,modelled,n/a,100 g distributed
+Compliance,Minimum nominal power for port limit 25-200 Hz,P3 25%,nominal,12.3769,W,modelled,n/a,100 g distributed
+Compliance alternative driver,F3 on axis,P3 25%,nominal,54.87653,Hz,modelled,n/a,100 g distributed
+Compliance alternative driver,F6 on axis,P3 25%,nominal,45.89591,Hz,modelled,n/a,100 g distributed
+Compliance,Output near 30 Hz limited by excursion,P3 25%,nominal,63.0498,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 30 Hz,P3 25%,nominal,10.20324,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 30 Hz,P3 25%,nominal,3.629507,ms,modelled,n/a,100 g distributed
+Compliance,Output near 40 Hz limited by excursion,P3 25%,nominal,75.59894,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 40 Hz,P3 25%,nominal,11.03715,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 40 Hz,P3 25%,nominal,7.88972,ms,modelled,n/a,100 g distributed
+Compliance,Output near 50 Hz limited by port,P3 25%,nominal,82.71268,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 50 Hz,P3 25%,nominal,8.630804,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 50 Hz,P3 25%,nominal,6.842993,ms,modelled,n/a,100 g distributed
+Compliance,Output near 63 Hz limited by port,P3 25%,nominal,88.56004,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 63 Hz,P3 25%,nominal,7.549047,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 63 Hz,P3 25%,nominal,6.298347,ms,modelled,n/a,100 g distributed
+Compliance,Output near 80 Hz limited by thermal,P3 25%,nominal,92.28923,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Output near 100 Hz limited by thermal,P3 25%,nominal,93.84468,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Wall compliance as extra air,P3 35%,softer,0.08541771,L,modelled,n/a,100 g distributed
+Compliance,Tuning from interpolated impedance saddle,P3 35%,softer,55.09304,Hz,modelled,n/a,100 g distributed
+Compliance,F3 on axis,P3 35%,softer,59.80076,Hz,modelled,n/a,100 g distributed
+Compliance,F6 on axis,P3 35%,softer,51.37834,Hz,modelled,n/a,100 g distributed
+Compliance,F3 half-space,P3 35%,softer,53.95496,Hz,modelled,n/a,100 g distributed
+Compliance,F6 half-space,P3 35%,softer,45.93122,Hz,modelled,n/a,100 g distributed
+Compliance,Peak port speed 20-200 Hz at 2.83 V (bass grid),P3 35%,softer,6.828607,m/s,modelled,n/a,100 g distributed
+Compliance,Peak cone travel at 25 Hz at 2.83 V,P3 35%,softer,3.90369,mm,modelled,n/a,100 g distributed
+Compliance,Minimum nominal power for port limit 25-200 Hz,P3 35%,softer,12.40928,W,modelled,n/a,100 g distributed
+Compliance alternative driver,F3 on axis,P3 35%,softer,54.92279,Hz,modelled,n/a,100 g distributed
+Compliance alternative driver,F6 on axis,P3 35%,softer,45.95224,Hz,modelled,n/a,100 g distributed
+Compliance,Output near 30 Hz limited by excursion,P3 35%,softer,63.04984,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 30 Hz,P3 35%,softer,10.20851,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 30 Hz,P3 35%,softer,3.63499,ms,modelled,n/a,100 g distributed
+Compliance,Output near 40 Hz limited by excursion,P3 35%,softer,75.59812,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 40 Hz,P3 35%,softer,11.03689,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 40 Hz,P3 35%,softer,7.890066,ms,modelled,n/a,100 g distributed
+Compliance,Output near 50 Hz limited by port,P3 35%,softer,82.7138,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 50 Hz,P3 35%,softer,8.527074,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 50 Hz,P3 35%,softer,6.743517,ms,modelled,n/a,100 g distributed
+Compliance,Output near 63 Hz limited by port,P3 35%,softer,88.55862,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 63 Hz,P3 35%,softer,7.617785,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 63 Hz,P3 35%,softer,6.364515,ms,modelled,n/a,100 g distributed
+Compliance,Output near 80 Hz limited by thermal,P3 35%,softer,92.29988,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Output near 100 Hz limited by thermal,P3 35%,softer,93.84884,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Wall compliance as extra air,P3 25%,softer,0.0988987,L,modelled,n/a,100 g distributed
+Compliance,Tuning from interpolated impedance saddle,P3 25%,softer,55.04134,Hz,modelled,n/a,100 g distributed
+Compliance,F3 on axis,P3 25%,softer,59.63978,Hz,modelled,n/a,100 g distributed
+Compliance,F6 on axis,P3 25%,softer,51.5487,Hz,modelled,n/a,100 g distributed
+Compliance,F3 half-space,P3 25%,softer,54.04206,Hz,modelled,n/a,100 g distributed
+Compliance,F6 half-space,P3 25%,softer,46.0039,Hz,modelled,n/a,100 g distributed
+Compliance,Peak port speed 20-200 Hz at 2.83 V (bass grid),P3 25%,softer,6.813303,m/s,modelled,n/a,100 g distributed
+Compliance,Peak cone travel at 25 Hz at 2.83 V,P3 25%,softer,3.903687,mm,modelled,n/a,100 g distributed
+Compliance,Minimum nominal power for port limit 25-200 Hz,P3 25%,softer,12.46509,W,modelled,n/a,100 g distributed
+Compliance alternative driver,F3 on axis,P3 25%,softer,54.99438,Hz,modelled,n/a,100 g distributed
+Compliance alternative driver,F6 on axis,P3 25%,softer,46.0528,Hz,modelled,n/a,100 g distributed
+Compliance,Output near 30 Hz limited by excursion,P3 25%,softer,63.0499,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 30 Hz,P3 25%,softer,10.21774,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 30 Hz,P3 25%,softer,3.644578,ms,modelled,n/a,100 g distributed
+Compliance,Output near 40 Hz limited by excursion,P3 25%,softer,75.59668,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 40 Hz,P3 25%,softer,11.03633,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 40 Hz,P3 25%,softer,7.890561,ms,modelled,n/a,100 g distributed
+Compliance,Output near 50 Hz limited by port,P3 25%,softer,82.71575,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 50 Hz,P3 25%,softer,8.343772,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 50 Hz,P3 25%,softer,6.567801,ms,modelled,n/a,100 g distributed
+Compliance,Output near 63 Hz limited by port,P3 25%,softer,88.55615,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Half-space delay at 63 Hz,P3 25%,softer,7.736185,ms,modelled,n/a,100 g distributed
+Compliance,On-axis delay at 63 Hz,P3 25%,softer,6.478552,ms,modelled,n/a,100 g distributed
+Compliance,Output near 80 Hz limited by thermal,P3 25%,softer,92.31839,dB SPL at 1 m,modelled,n/a,100 g distributed
+Compliance,Output near 100 Hz limited by thermal,P3 25%,softer,93.85607,dB SPL at 1 m,modelled,n/a,100 g distributed
+On axis 100-1000 Hz,Independent phases minimum,P3 25% minus 35%,nominal,-0.6328369,dB,conditional bound,20 g lumped,100 g distributed
+On axis 100-1000 Hz,Independent phases maximum,P3 25% minus 35%,nominal,0.6203885,dB,conditional bound,20 g lumped,100 g distributed
+Power difference,Maximum absolute 30-1000 Hz,P3 25% minus 35%,nominal,0.008752262,dB,modelled,20 g lumped,100 g distributed
+Power difference,Maximum absolute 100-1000 Hz,P3 25% minus 35%,nominal,0.008752262,dB,modelled,20 g lumped,100 g distributed
+Power difference,Location of maximum absolute difference 100-1000 Hz,P3 25% minus 35%,nominal,284.517,Hz,modelled,20 g lumped,100 g distributed
+100 g lumped load check,Maximum absolute power difference 100-1000 Hz,P3 25% minus 35%,nominal,0.008841803,dB,sensitivity,100 g lumped,100 g distributed
+Power difference,Mean 100-250 Hz,P3 25% minus 35%,nominal,0.000249868,dB,modelled,20 g lumped,100 g distributed
+Power difference,Mean 250-500 Hz,P3 25% minus 35%,nominal,0.001152445,dB,modelled,20 g lumped,100 g distributed
+Power difference,Mean 500-1000 Hz,P3 25% minus 35%,nominal,-0.0002325095,dB,modelled,20 g lumped,100 g distributed
+Power difference,Mean 100-1000 Hz,P3 25% minus 35%,nominal,0.0003774842,dB,modelled,20 g lumped,100 g distributed
+Power difference,Mean 100-300 Hz,P3 25% minus 35%,nominal,0.0006012517,dB,modelled,20 g lumped,100 g distributed
+Power difference,Mean 300-1000 Hz,P3 25% minus 35%,nominal,0.0001729178,dB,modelled,20 g lumped,100 g distributed
+Compliance,Max absolute pointwise 20-200 Hz: on-axis level,P3 25% minus 35%,nominal,0.03457361,dB,modelled,n/a,100 g distributed
+Compliance,Max absolute pointwise 20-200 Hz: output limit,P3 25% minus 35%,nominal,0.02254577,dB,modelled,n/a,100 g distributed
+Compliance,Max absolute pointwise 20-200 Hz: peak travel at 2.83 V,P3 25% minus 35%,nominal,0.002890375,mm,modelled,n/a,100 g distributed
+Compliance,Max absolute pointwise 20-200 Hz: peak port speed at 2.83 V,P3 25% minus 35%,nominal,0.02545398,m/s,modelled,n/a,100 g distributed
+Compliance,Max absolute pointwise 20-200 Hz: on-axis delay,P3 25% minus 35%,nominal,0.1872443,ms,modelled,n/a,100 g distributed
+On axis 100-1000 Hz,Independent phases minimum,P3 25% minus 35%,softer,-1.127033,dB,conditional bound,20 g lumped,100 g distributed
+On axis 100-1000 Hz,Independent phases maximum,P3 25% minus 35%,softer,1.081105,dB,conditional bound,20 g lumped,100 g distributed
+Power difference,Maximum absolute 30-1000 Hz,P3 25% minus 35%,softer,0.02524171,dB,modelled,20 g lumped,100 g distributed
+Power difference,Maximum absolute 100-1000 Hz,P3 25% minus 35%,softer,0.02524171,dB,modelled,20 g lumped,100 g distributed
+Power difference,Location of maximum absolute difference 100-1000 Hz,P3 25% minus 35%,softer,323.1602,Hz,modelled,20 g lumped,100 g distributed
+100 g lumped load check,Maximum absolute power difference 100-1000 Hz,P3 25% minus 35%,softer,0.02366463,dB,sensitivity,100 g lumped,100 g distributed
+Power difference,Mean 100-250 Hz,P3 25% minus 35%,softer,0.0009452474,dB,modelled,20 g lumped,100 g distributed
+Power difference,Mean 250-500 Hz,P3 25% minus 35%,softer,0.0002927673,dB,modelled,20 g lumped,100 g distributed
+Power difference,Mean 500-1000 Hz,P3 25% minus 35%,softer,0.0002928896,dB,modelled,20 g lumped,100 g distributed
+Power difference,Mean 100-1000 Hz,P3 25% minus 35%,softer,0.0005526711,dB,modelled,20 g lumped,100 g distributed
+Power difference,Mean 100-300 Hz,P3 25% minus 35%,softer,0.001203958,dB,modelled,20 g lumped,100 g distributed
+Power difference,Mean 300-1000 Hz,P3 25% minus 35%,softer,-4.272947e-05,dB,modelled,20 g lumped,100 g distributed
+Compliance,Max absolute pointwise 20-200 Hz: on-axis level,P3 25% minus 35%,softer,0.05137707,dB,modelled,n/a,100 g distributed
+Compliance,Max absolute pointwise 20-200 Hz: output limit,P3 25% minus 35%,softer,0.03264992,dB,modelled,n/a,100 g distributed
+Compliance,Max absolute pointwise 20-200 Hz: peak travel at 2.83 V,P3 25% minus 35%,softer,0.004300515,mm,modelled,n/a,100 g distributed
+Compliance,Max absolute pointwise 20-200 Hz: peak port speed at 2.83 V,P3 25% minus 35%,softer,0.03753103,m/s,modelled,n/a,100 g distributed
+Compliance,Max absolute pointwise 20-200 Hz: on-axis delay,P3 25% minus 35%,softer,0.2789147,ms,modelled,n/a,100 g distributed
+Stage 13 slices,filament per speaker,P3 35%,n/a,2553.649,g,slicer estimate,n/a,n/a
+Stage 13 slices,filament per speaker,P3 25%,n/a,2269.14,g,slicer estimate,n/a,n/a
+Stage 13 slices,filament per speaker,P3 25% minus 35%,n/a,-284.509,g,slicer estimate,n/a,n/a
+Stage 13 slices,time per speaker,P3 35%,n/a,50.70333,h,slicer estimate,n/a,n/a
+Stage 13 slices,time per speaker,P3 25%,n/a,44.56083,h,slicer estimate,n/a,n/a
+Stage 13 slices,time per speaker,P3 25% minus 35%,n/a,-6.1425,h,slicer estimate,n/a,n/a
+Close peaks,Wall ratio near 285 Hz,P3 25%,nominal,-26.58629,dB,modelled,20 g lumped,n/a
+Close peaks,Wall ratio near 352 Hz,P3 25%,nominal,-26.60474,dB,modelled,20 g lumped,n/a
+Close peaks,Wall ratio near 285 Hz,P3 25%,nominal,-26.56449,dB,sensitivity,100 g lumped,n/a
+Close peaks,Wall ratio near 352 Hz,P3 25%,nominal,-26.50276,dB,sensitivity,100 g lumped,n/a
+100 g lumped load check,Maximum power addition 100-1000 Hz,P3 35%,nominal,0.007392195,dB,sensitivity,100 g lumped,100 g distributed
+100 g lumped load check,In-phase maximum 100-1000 Hz,P3 35%,nominal,0.3513027,dB,conditional bound,100 g lumped,100 g distributed
+100 g lumped load check,Opposite phase minimum 100-1000 Hz,P3 35%,nominal,-0.3661123,dB,conditional bound,100 g lumped,100 g distributed
+100 g lumped load check,Maximum power addition 100-1000 Hz,P3 25%,nominal,0.00969438,dB,sensitivity,100 g lumped,100 g distributed
+100 g lumped load check,In-phase maximum 100-1000 Hz,P3 25%,nominal,0.4011955,dB,conditional bound,100 g lumped,100 g distributed
+100 g lumped load check,Opposite phase minimum 100-1000 Hz,P3 25%,nominal,-0.4206277,dB,conditional bound,100 g lumped,100 g distributed
+100 g lumped load check,Maximum power addition 100-1000 Hz,P3 35%,softer,0.02471686,dB,sensitivity,100 g lumped,100 g distributed
+100 g lumped load check,In-phase maximum 100-1000 Hz,P3 35%,softer,0.6325956,dB,conditional bound,100 g lumped,100 g distributed
+100 g lumped load check,Opposite phase minimum 100-1000 Hz,P3 35%,softer,-0.6823122,dB,conditional bound,100 g lumped,100 g distributed
+100 g lumped load check,Maximum power addition 100-1000 Hz,P3 25%,softer,0.0285927,dB,sensitivity,100 g lumped,100 g distributed
+100 g lumped load check,In-phase maximum 100-1000 Hz,P3 25%,softer,0.6787137,dB,conditional bound,100 g lumped,100 g distributed
+100 g lumped load check,Opposite phase minimum 100-1000 Hz,P3 25%,softer,-0.7362781,dB,conditional bound,100 g lumped,100 g distributed

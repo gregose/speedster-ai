@@ -52,6 +52,11 @@ qualified print profile. Check the sliced walls and supports on both halves; the
 [P3 open items](p3.md#open-items) list the hardware fits still to confirm.
 The 8 mm blind tweeter pockets remain unapproved.
 
+[Stage 15 print validation](p3-stage-15-print-validation.md) records the slicer
+checks of these settings, the support trials, the 25% comparison, estimates and the
+order of test prints. Keep the rear supports. Blocking support in the front tweeter
+pockets is a coupon trial only.
+
 ## Tolerance Test Print
 
 Before printing the full enclosure, print the tolerance test to calibrate printer-specific fit tolerances. The test produces small bars with feature variants at ±0.3mm in 0.1mm increments, letting you find the exact offset for your printer/material/settings combination.
