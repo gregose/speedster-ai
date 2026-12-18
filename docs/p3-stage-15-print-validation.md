@@ -4,7 +4,7 @@
 G-code for the [selected validation settings](printing.md#p3-validation-settings)
 before any test print. It does not qualify a print profile or show strength, fit or
 airtightness. It also does not approve the 8 mm blind tweeter pockets. Stage 14B
-re-sliced everything with 25% instead of 35% cubic infill to show what that changes
+re-sliced ten jobs with 25% instead of 35% cubic infill to show what that changes
 in the print. Its acoustic model is reported in the
 [Stage 14B infill sensitivity study](p3-stage-14b-wall-infill-sensitivity.md).
 
@@ -165,21 +165,41 @@ with the settings above and check the preview yourself.
 
 ## Stage 14B: 25% vs 35% cubic
 
-Every slice was repeated with only the infill density changed: the front, the
-front with the blocker, the rear and all the test pieces. CAD, placement, presets,
-temperatures and supports stayed the same. Each comparison confirmed infill density as
-the only changed setting, and layer counts matched.
+Each row compares the same job at six wall loops. CAD, placement, presets,
+temperatures and support settings stayed the same within each pair. All ten
+comparisons confirmed that only infill density changed, and layer counts matched.
+The rear kept its supports. The blocked front and coupon are trials, not defaults.
+
+**Bambu Studio estimates per job** (hours:minutes:seconds and grams, including
+support). Totals below use the unrounded estimates.
+
+| Job | 35% time | 35% filament | 25% time | 25% filament |
+|---|---:|---:|---:|---:|
+| Front half, supported | 22:25:36 | 1,149.86 g | 19:38:40 | 1,018.00 g |
+| Front half, support blocked in all eight driver pockets | 22:23:41 | 1,149.33 g | 19:36:43 | 1,017.47 g |
+| Rear half, supported | 27:58:50 | 1,397.60 g | 24:36:07 | 1,244.97 g |
+| P3 coupon, supported | 0:38:06 | 19.16 g | 0:36:38 | 18.18 g |
+| P3 coupon, support blocked in the tweeter pocket | 0:37:56 | 19.09 g | 0:36:29 | 18.10 g |
+| A1/A2/A5 face-down plate | 1:42:43 | 42.39 g | 1:40:36 | 41.80 g |
+| A4 binding-post keyhole | 0:46:47 | 19.89 g | 0:45:33 | 19.35 g |
+| B1 horizontal insert, rear support rule | 0:25:53 | 10.16 g | 0:25:30 | 10.02 g |
+| C1–C4 joint and cord plate | 1:41:45 | 62.50 g | 1:40:44 | 62.11 g |
+| C5 seal set, as exported | 1:00:21 | 30.11 g | 0:57:55 | 28.56 g |
+
+**Build estimates** use the supported halves. The standard test set includes
+the supported P3 coupon and the five tolerance jobs above. The extra coupon
+lets you compare support removal without committing to a full blocked front.
 
 | Part | 35% | 25% | Change |
 |---|---:|---:|---:|
-| Front half | 22 h 26 min, 1,149.9 g | 19 h 39 min, 1,018.0 g | −131.9 g |
-| Rear half | 27 h 59 min, 1,397.6 g | 24 h 36 min, 1,245.0 g | −152.6 g |
 | **One speaker** | **50 h 24 min, 2,547.5 g** | **44 h 15 min, 2,263.0 g** | **−284.5 g** |
 | **Pair** | **100 h 49 min, 5,094.9 g** | **88 h 30 min, 4,525.9 g** | **−569.0 g (−11.2%), −12 h 19 min (−12.2%)** |
-| Test pieces (below) | 6 h 16 min, 184.2 g | 6 h 07 min, 180.0 g | −4.2 g |
-| Pair plus test pieces | 107 h 04 min, 5,279.1 g | 94 h 37 min, 4,706.0 g | −573.2 g |
+| Standard test set | 6 h 16 min, 184.2 g | 6 h 07 min, 180.0 g | −4.2 g |
+| Test set with extra blocked coupon | 6 h 53 min, 203.3 g | 6 h 43 min, 198.1 g | −5.2 g |
+| Pair plus standard test set | 107 h 04 min, 5,279.1 g | 94 h 37 min, 4,706.0 g | −573.2 g |
+| Pair plus test set with extra blocked coupon | 107 h 42 min, 5,298.2 g | 95 h 13 min, 4,724.1 g | −574.2 g |
 
-The fronts with the blocker differ from the originals by about 1 g. These are new
+Blocking the front pockets saves only 0.53 g per front at either density. These are new
 slice estimates of the current CAD. Stage 13's figures of 2,554 g and 2,269 g per
 speaker came from earlier slices and remain historical. Those historical figures
 appear in the [Stage 14B acoustic study](p3-stage-14b-wall-infill-sensitivity.md#4-print-trade-and-decision).
