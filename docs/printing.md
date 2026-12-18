@@ -2,7 +2,13 @@
 
 Complete instructions for printing, calibrating, assembling, and testing the SpeedsterAI enclosure. For a project overview, see the [README](../README.md).
 
+**B0** is the default enclosure. For the **P3 candidate**, use the
+[P3 validation settings](#p3-validation-settings) and [P3 exports](p3.md#exporting)
+instead of the B0 profile.
+
 ## Print Settings
+
+### B0 default
 
 **Material:** PETG (mandatory for airtightness and stiffness)
 
@@ -19,6 +25,38 @@ Complete instructions for printing, calibrating, assembling, and testing the Spe
 **Print orientation:**
 - **Front half:** Baffle face DOWN (split face up) — roundover profile designed for ≤45° overhang; best surface finish on visible face
 - **Back half:** Flat back face DOWN (split face up) — large flat surface on build plate for best adhesion
+
+### P3 validation settings
+
+**6 wall loops and 35% cubic infill are locked for P3 production.** Use them
+for the test pieces and both halves of the 16 mm shell. The 25% economy option
+was declined. Orient the front baffle-down and the rear back-face-down. Do not
+copy the B0 gyroid settings or treat the earlier three-loop P3 slices as validation
+of this profile.
+
+Use **normal supports** (not tree) with a **support interface** beneath the broad
+face-down driver recesses. After printing, check that the support comes out of all
+eight driver insert pockets (four woofer, four tweeter) and leaves them clear for
+the inserts.
+
+At these final settings, print the [tolerance tests](#tolerance-test-print) and the
+[P3 hardware coupon](p3.md#exporting) before committing to the full build:
+
+1. **Dry fit:** the tolerance-test fits and the P3 coupon's tweeter seat, blind pocket
+   and binding-post panel.
+2. **C4:** retune cord compression for the new material.
+3. **C5:** regenerate the [C5 set](#c5-cord-and-o-ring-test) at the derived depth and
+   confirm it.
+
+The [P3 print profile](p3.md#stage-14-decision-what-to-validate) remains unqualified
+until the test prints pass. Check the sliced walls and supports on both halves;
+the [P3 open items](p3.md#open-items) list the hardware fits still to confirm.
+The 8 mm blind tweeter pockets remain unapproved.
+
+[Stage 15 print validation](p3-stage-15-print-validation.md) records the slicer
+checks of these settings, the support trials, the 25% comparison, estimates and the
+order of test prints. Keep the rear supports. Blocking support in the front tweeter
+pockets is a coupon trial only.
 
 ## Tolerance Test Print
 
@@ -43,7 +81,9 @@ Separate the groups in your slicer and use their intended print directions. The 
 | Horizontal plate (B1) | M3 crossover boss insert | Bores enter from side face (Y axis) |
 | Mating pieces (C1–C3) | Tongue, groove strip, interlock boss/recess | Flat on bed |
 
-**Use the same print settings as the final enclosure** (PETG, 0.2mm layers, 5–6 perimeters) so the tolerances transfer accurately.
+**Match the enclosure settings** so the tolerances transfer accurately. For B0,
+use PETG, 0.2mm layers and 5–6 perimeters. For P3, print the tolerance tests and the
+[P3 coupon](p3.md#exporting) with the [P3 validation settings](#p3-validation-settings).
 
 ### Testing Each Feature
 
@@ -130,16 +170,15 @@ If a test leaks, cover both outlets again: continued leakage implicates the fixt
 4. Install M4 heat-set inserts into woofer screw holes (4× from front face)
 5. Install M4 heat-set inserts into tweeter recess floor (4× from recess)
 6. Install M3 heat-set inserts into crossover boss holes (3× per side wall, 6 total, from cavity)
-7. Mount the LP crossover board on the right wall (−X) first, then the HP board on the left wall (+X), with 3 M3 standoff screws each. The HP board uses its holes at PCB (43,5), (87,121) and (87,5), the last being the bottom-front hole nearest the baffle; its top-rear hole at (5,121) has no standoff and stays unused. The LP board uses (43,5), (87,121) and (5,121).
-8. Run speaker wire from back to front through split plane
-9. With the rear back-face down, place the 3mm cord in its existing groove and eight tested 6×2 rings over the rear locating collars; no grease or adhesive
-10. Add polyfill loosely to cavity
-11. Lower the front onto the loaded rear, align tongue/groove and bosses/recesses, and close to the unchanged hard stops without forcing
+7. With the rear back-face down and the tweeter end away from you, mount the LP crossover board on the right wall (−X) first, then the HP board on the left wall (+X), with 3 M3 standoff screws each. The HP board uses its holes at PCB (43,5), (87,121) and (87,5), the last being the bottom-front hole nearest the baffle; its top-rear hole at (5,121) has no standoff and stays unused. The LP board uses (43,5), (87,121) and (5,121).
+8. Fit the two keyed binding posts while the rear is open. Wire the boards and posts, then route the driver leads across the split, clear of the joint. Leave enough slack to reach through the driver openings.
+9. Support the rear back-face down with the projecting posts clear of the bench. Place the 3mm cord in its groove and eight tested 6×2 rings over the rear locating collars; no grease or adhesive.
+10. **B0:** add loose polyfill to the cavity. **P3 only:** follow the [fill instructions](p3-fill-instructions.md) and [placement map](../renders/p3/fill-placement.png) for **100 g of fibre per speaker** (44 g front, 56 g rear). Keep the port, driver vents, boards, wiring and seals clear.
+11. Lower the front onto the loaded rear, align tongue/groove and bosses/recesses, and check that the halves reach their hard stops without forcing. If crowded, reopen and clear the joint. For P3, reduce to **80 g** (about 35 g front, 45 g rear) rather than compressing the fill. Never pull the halves together with the bolts.
 12. Insert 8× M4 bolts from back into front pillar inserts
-13. Mount tweeter (flush into recess) with M4 screws
-14. Mount woofer (surface mount) with M4 screws
-15. Connect drivers to crossover
-16. Install binding post plate on rear
+13. Connect the tweeter leads, then mount the tweeter flush in its recess with M4 screws.
+14. Connect the woofer leads, then surface-mount the woofer with M4 screws. Neither driver should press on fill.
+15. Check the driver connections and polarity. Record the actual fill mass in each half for P3.
 
 ## Bill of Materials (per speaker)
 
@@ -173,12 +212,10 @@ If a test leaks, cover both outlets again: continued leakage implicates the fixt
 |-----|------|------|
 | 1 | Round rubber seal cord | 3mm diameter, enough for perimeter (~700mm) |
 
-### Binding Post Plate
+### Binding Posts
 | Qty | Item | Spec |
 |-----|------|------|
-| 1 | Binding post plate | Dayton Audio SBPP-SI, 100.6mm square |
-| 4 | M4 heat-set inserts | Ø5.7mm × 6mm deep |
-| 4 | M4 flat head (countersunk) cap screws | 8mm length, 90° head |
+| 2 | Dayton Audio BPP-SNB binding posts | Direct mount through the keyed rear holes. [Check the P3 clamp stack](p3.md#open-items) before use. |
 
 ### Drivers & Crossover
 | Qty | Item |
@@ -186,8 +223,9 @@ If a test leaks, cover both outlets again: continued leakage implicates the fixt
 | 1 | Tang Band W4-1720 |
 | 1 | Fountek NeoCD1.0 |
 | 1 | Speedster crossover (see Carmody's BOM) |
-| 1 | Polyfill (loose handfuls) |
+| As needed | **B0 only:** polyfill (loose handfuls) |
+| 100 g | **P3 only:** [loose polyester fibre](p3-fill-instructions.md), about 20–40 µm if specified. Weigh fibre only: 44 g front, 56 g rear. See the [bench guide (PDF)](p3-fill-bench-guide.pdf) for the 80 g fallback. |
 
 ## Airtightness Test
 
-After assembly, cover the port opening with your palm and gently push the woofer cone inward. It should resist and return slowly. If it springs back quickly, there is a leak at the split joint — check foam tape compression.
+Cover the port with your palm and gently push the woofer cone inward. It should resist and return slowly. A quick return suggests a leak but does not locate it. Check the port cover, driver seats, binding posts and printed walls. At the split, check the perimeter cord and all eight O-rings for pinching or trapped fibre, and confirm the halves reach their hard stops. This is a qualitative check, not proof of airtightness.

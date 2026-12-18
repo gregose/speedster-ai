@@ -2,6 +2,8 @@
 
 A 3D-printable [OpenSCAD](https://openscad.org/) enclosure for Paul Carmody's [Speedster](https://sites.google.com/site/undefinition/bookshelf-speakers/speedster) bookshelf speakers — designed from scratch with AI, optimized for FDM printing, and engineered to match Carmody's original acoustic spec.
 
+The specifications and print files below are for **B0**, the default enclosure. The [P3 candidate](docs/p3.md) has its own [CAD](speedster-p3.scad) and [damping fill guide](docs/p3-fill-instructions.md). P3 is not yet approved for production.
+
 | | |
 |---|---|
 | ![3/4 Front](renders/three_quarter_front.png) | ![3/4 Back](renders/three_quarter_back.png) |
@@ -74,6 +76,14 @@ python3 validate_oring.py  # Check local seal geometry and coupon stacks
 
 Open `speedster-ai.scad` in [OpenSCAD](https://openscad.org/) to explore the parametric model. All dimensions are parameters at the top of the file.
 
+### Optional driver models
+
+Open [driver-models.scad](driver-models.scad) in OpenSCAD for a mechanical fit reference, not a printable part. In the Customizer, set `part` to `"woofer"` (Tang Band W4-1720), `"tweeter"` (Fountek NeoCD1.0) or `"installed"` (default). The pair uses the baffle coordinates in mm: woofer flange back at `(0, -45, 0)` and tweeter faceplate front at `(0, 55, 0)`, with +Z into the cabinet.
+
+`w_variant="82"` uses the drawn woofer depth behind the baffle; `"86"` models a deeper motor position. Set `tolerance="max"` for maximum material at the modelled tolerances, `show_connectors=true` for estimated spade clearances, or `tweeter_up=false` to turn the tweeter terminals down. The source distinguishes drawing dimensions `[D]`, scaled estimates `[S]` and assumptions `[A]`. Enclosure validation still uses [component-envelopes.scad](component-envelopes.scad).
+
+The tweeter model retains the drawing's Ø3.5 mm holes. M4 screws fit one physical faceplate, but its holes were not measured. That fit does not guarantee M4 clearance on other units or confirm screw engagement in [P3's unapproved 8 mm blind pockets](docs/p3.md#driver-interfaces).
+
 ## Documentation
 
 | Doc | Contents |
@@ -89,6 +99,7 @@ Open `speedster-ai.scad` in [OpenSCAD](https://openscad.org/) to explore the par
 ```
 speedster-ai/
 ├── speedster-ai.scad         # Parametric OpenSCAD enclosure model
+├── driver-models.scad        # Optional woofer and tweeter fit references
 ├── component-envelopes.scad  # Component clearance envelopes + validation assertions
 ├── tolerance-test.scad       # Printer tolerance calibration print
 ├── export.sh                 # STL export pipeline
