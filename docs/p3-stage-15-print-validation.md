@@ -1,7 +1,7 @@
 # P3 Stage 15: print validation in the slicer
 
 **These are slicer checks only. No P3 part has been printed.** Stage 15 examined the
-G-code for the [selected validation settings](printing.md#p3-validation-settings)
+G-code for the [P3 print settings](printing.md#p3-validation-settings)
 before any test print. It does not qualify a print profile or show strength, fit or
 airtightness. It also does not approve the 8 mm blind tweeter pockets. Stage 14B
 re-sliced ten jobs with 25% instead of 35% cubic infill to show what that changes
@@ -13,8 +13,8 @@ and the [Stage 14 report (PDF)](p3-stage-14-simulation.pdf).
 
 ## Summary
 
-- **Keep 6 wall loops and 35% cubic for the first tests.** The toolpaths gave no
-  reason to change them before printing.
+- **Locked for P3 production: 6 wall loops and 35% cubic infill.** We declined
+  25% because we plan to buy more filament either way.
 - **Keep the rear supports.** Blocking support in the rear screw passages makes them
   easier to clear, but the circular screw-head seats would then print over air.
 - **Front support blocker: test only.** Blocking support inside the four tweeter
@@ -23,7 +23,6 @@ and the [Stage 14 report (PDF)](p3-stage-14-simulation.pdf).
 - **25% cubic (Stage 14B)** leaves the walls, sealing paths, first pocket-floor
   closures, port, joint and seams unchanged. It saves about 11% filament and 12% print
   time. In exchange, the first solid layers over the sparser infill bridge longer gaps.
-  35% remains the baseline for validation; 25% has not been adopted.
 - **Print the test pieces first:** calibrate the filament, then print the tolerance tests,
   the P3 coupon, the C4 cord test and the C5 seal test. Print the full halves only
   after those pass.
@@ -233,8 +232,7 @@ densities; it does not measure strength or audibility.
 
 Nothing in these toolpaths shows a 25% part to be weaker or stronger, or one that
 fits better or seals better. Identical CAD and six nominal walls do not prove
-identical fit, reliability or print-qualified pockets. 35% remains the baseline for
-the first test prints.
+identical fit, reliability or print-qualified pockets. Run the test prints at 35%.
 
 ## Test pieces and order
 
@@ -268,7 +266,6 @@ is not checked.
    assembled speaker.
 5. The binding-post clamp.
 6. Sag on the driver seats and internal skins, port chamfer curl and seam appearance.
-7. At 25%, the solid layers over the sparser infill, if that option is considered.
 
 ## How the checks were made
 

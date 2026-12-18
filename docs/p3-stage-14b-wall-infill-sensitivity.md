@@ -1,6 +1,6 @@
 # Stage 14B: What does 35% cubic infill buy over 25%?
 
-**Keep six wall loops and 35% cubic infill for the P3 candidate.** The denser core reduces modelled cabinet sound overall, especially from 250 to 500 Hz. The saving at 25% is substantial: about **285 g of PETG and 6.1 printer-hours per speaker** in the historical Stage 13 slicer estimates. This comparison tests that trade, not a change to the chosen print settings. B0 remains the default design.
+**P3 production choice: six wall loops and 35% cubic infill.** The denser core reduces modelled cabinet sound overall, especially from 250 to 500 Hz. The saving at 25% is substantial: about **285 g of PETG and 6.1 printer-hours per speaker** in the historical Stage 13 slicer estimates. The choice is locked, but the print profile still needs physical tests. B0 remains the default design.
 
 **Modelled:** changing to 25% raises the wall-to-source power ratio by about **1.1 dB** across 100–1,000 Hz. But the walls contribute only a small fraction of the sound. Across 100–1,000 Hz with the inherited pressure load, the largest sampled difference in whole-speaker **sound power** (sound radiated in all directions) is about **0.009 dB** with nominal material and **0.025 dB** with softer material. A separate 20–200 Hz bass calculation puts the largest on-axis level differences at **0.035 and 0.051 dB**, respectively. These are different tests, not numbers to add together.
 
@@ -152,7 +152,7 @@ The half-space change with the largest magnitude among those four points is abou
 | 35% | 2553.6 g | 50.70 h | 5107.3 g | 101.41 h |
 | 25% | 2269.1 g | 44.56 h | 4538.3 g | 89.12 h |
 
-The lighter option saves an estimated **569 g and 12.3 hours per pair**. Final slicer estimates and toolpath checks are separate ([Stage 15](p3-stage-15-print-validation.md#stage-14b-25-vs-35-cubic)). The historical saving makes 25% worth considering if time and material dominate. For the chosen P3 build, 35% retains roughly **0.7–1.1 dB** more margin to the illustrative screens and reduces average wall sound. This study does not adopt 25%.
+The lighter option saves an estimated **569 g and 12.3 hours per pair**. Final slicer estimates and toolpath checks are separate ([Stage 15](p3-stage-15-print-validation.md#stage-14b-25-vs-35-cubic)). We declined 25% because we plan to buy more filament at either density. Keeping 35% retains roughly **0.7–1.1 dB** more margin to the illustrative screens and reduces average modelled wall sound.
 
 **Builder checks, not simulation results:** inspect the final toolpaths for continuous sealing and removable recess supports. The 8 mm blind tweeter pockets remain simulation-only, not approved. Retain final-setting physical fit and seal coupons before a full build. Joint fit, screw retention, warping, creep, finish and print reliability were not evaluated here. A later close-mic comparison at the side wall and woofer may flag local peaks; it cannot measure total cabinet sound power, isolate bonding quality or establish audibility.
 

@@ -28,10 +28,11 @@ instead of the B0 profile.
 
 ### P3 validation settings
 
-For both halves of P3's 16 mm shell, validate **6 wall loops and 35% cubic infill**,
-not the 25% economy option. These are selected for validation, not approved. Orient
-the front baffle-down and the rear back-face-down. Do not copy the B0 gyroid settings
-or treat the earlier three-loop P3 slices as validation of this profile.
+**6 wall loops and 35% cubic infill are locked for P3 production.** Use them
+for the test pieces and both halves of the 16 mm shell. The 25% economy option
+was declined. Orient the front baffle-down and the rear back-face-down. Do not
+copy the B0 gyroid settings or treat the earlier three-loop P3 slices as validation
+of this profile.
 
 Use **normal supports** (not tree) with a **support interface** beneath the broad
 face-down driver recesses. After printing, check that the support comes out of all
@@ -47,9 +48,9 @@ At these final settings, print the [tolerance tests](#tolerance-test-print) and 
 3. **C5:** regenerate the [C5 set](#c5-cord-and-o-ring-test) at the derived depth and
    confirm it.
 
-These are [settings to validate](p3.md#stage-14-decision-what-to-validate), not a
-qualified print profile. Check the sliced walls and supports on both halves; the
-[P3 open items](p3.md#open-items) list the hardware fits still to confirm.
+The [P3 print profile](p3.md#stage-14-decision-what-to-validate) remains unqualified
+until the test prints pass. Check the sliced walls and supports on both halves;
+the [P3 open items](p3.md#open-items) list the hardware fits still to confirm.
 The 8 mm blind tweeter pockets remain unapproved.
 
 [Stage 15 print validation](p3-stage-15-print-validation.md) records the slicer
